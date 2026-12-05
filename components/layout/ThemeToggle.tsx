@@ -13,14 +13,14 @@ interface ThemeToggleProps {
 }
 
 export function ThemeToggle({ showLabel = false, className }: ThemeToggleProps) {
-  const { resolvedTheme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
 
-  const isDark = mounted && resolvedTheme === "dark";
+  const isDark = mounted && theme === "dark";
 
   function handleToggle() {
     setTheme(isDark ? "light" : "dark");

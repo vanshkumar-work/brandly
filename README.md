@@ -37,7 +37,7 @@ Edit **`config/site.ts`** (single source of truth):
 ### 2. Light & Dark Mode Colours and Typography
 Edit **`app/globals.css`** and **`components/providers/ThemeProvider.tsx`**:
 
-- **Theme Toggle:** Built with `next-themes` (`attribute="class"`, defaulting to system preference and saved in `localStorage` under `brandly-theme`). The toggle button (`Sun` / `Moon` from `lucide-react`) lives in both the desktop navbar and the mobile menu (`components/layout/ThemeToggle.tsx`).
+- **Theme Toggle:** Built with `next-themes` (`attribute="class"`, `defaultTheme="light"`, `enableSystem={false}`, saved in `localStorage` under `brandly-theme`). The site always opens in light mode on first visit and switches between light and dark via the toggle button (`Sun` / `Moon` from `lucide-react`) in the desktop navbar and mobile menu (`components/layout/ThemeToggle.tsx`).
 - **Light Mode (`:root`) & Dark Mode (`.dark`) CSS Variables** in **`app/globals.css`**:
   - Light mode: `#FAF8F5` warm off-white background, `#FFFFFF` cards, `#0F1B33` deep navy headings/buttons, `#C8694A` terracotta accent (`--brand-gold: #B8935A` also defined).
   - Dark mode: `#0B1220` deep navy-charcoal background, `#131C2E` surface cards, `#22304A` borders, `#F1EEE9` soft off-white primary text, `#9AA7BD` slate secondary text, and `#DA7B5D` muted terracotta accent.
