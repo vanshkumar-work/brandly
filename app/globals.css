@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/**
+ * Brandly Design Tokens & CSS Variables
+ * Edit values below to tune Light Mode (:root) or Dark Mode (.dark) across all components.
+ */
+:root {
+  /* Core backgrounds & surfaces */
+  --brand-bg: #faf8f5;
+  --brand-surface: #ffffff;
+  --brand-surface-muted: #f2eee7;
+  --brand-surface-warm: #f7f4ee;
+
+  /* Dark structural bands (StatsBand, Footer) */
+  --brand-panel-dark: #0f1b33;
+  --brand-panel-dark-border: rgba(255, 255, 255, 0.12);
+
+  /* Headings, text & primary CTA button tokens */
+  --brand-heading: #0f1b33;
+  --brand-ink: #1e293b;
+  --brand-slate: #475569;
+  --brand-slate-muted: #64748b;
+
+  --brand-btn-primary: #0f1b33;
+  --brand-btn-primary-hover: #1a2a4d;
+  --brand-btn-primary-text: #ffffff;
+
+  /* Muted accent (Terracotta default; swap to #B8935A for muted gold) */
+  --brand-accent: #c8694a;
+  --brand-accent-hover: #b2583b;
+  --brand-accent-soft: #f6ebe6;
+  --brand-gold: #b8935a;
+
+  /* Hairline borders */
+  --brand-border: #e5dfd5;
+  --brand-border-strong: #d4cdc0;
+
+  /* Placeholder illustration tones */
+  --brand-media-bg: #efeae1;
+  --brand-media-shape-1: #e4ddd2;
+  --brand-media-shape-2: #d6cebf;
+  --brand-media-stroke: #c8bfae;
+
+  /* Functional & calm WhatsApp green (no neon glow) */
+  --brand-whatsapp: #25d366;
+  --brand-whatsapp-hover: #1fb858;
+  --brand-success: #1f6f54;
+  --brand-success-soft: #eaf4f0;
+  --brand-error: #b43c3c;
+  --brand-error-soft: #fbeeee;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -4px rgba(15, 27, 51, 0.06);
+  --shadow-card: 0 10px 30px -10px rgba(15, 27, 51, 0.08);
+}
+
+.dark {
+  /* Deep navy-charcoal backgrounds & surfaces */
+  --brand-bg: #0b1220;
+  --brand-surface: #131c2e;
+  --brand-surface-muted: #1b273e;
+  --brand-surface-warm: #0f1728;
+
+  /* Dark structural bands */
+  --brand-panel-dark: #070c16;
+  --brand-panel-dark-border: #22304a;
+
+  /* Soft off-white headings/text & slate secondary text */
+  --brand-heading: #f1eee9;
+  --brand-ink: #f1eee9;
+  --brand-slate: #9aa7bd;
+  --brand-slate-muted: #7f8fa8;
+
+  --brand-btn-primary: #f1eee9;
+  --brand-btn-primary-hover: #e2ddd4;
+  --brand-btn-primary-text: #0b1220;
+
+  /* Slightly lightened terracotta for contrast on #0B1220 / #131C2E */
+  --brand-accent: #da7b5d;
+  --brand-accent-hover: #e58a6d;
+  --brand-accent-soft: rgba(218, 123, 93, 0.16);
+
+  /* Borders */
+  --brand-border: #22304a;
+  --brand-border-strong: #2f4264;
+
+  /* Placeholder illustration tones */
+  --brand-media-bg: #152033;
+  --brand-media-shape-1: #1e2b43;
+  --brand-media-shape-2: #283856;
+  --brand-media-stroke: #344769;
+
+  /* Functional tokens tuned for dark backgrounds */
+  --brand-success: #5ac99e;
+  --brand-success-soft: rgba(90, 201, 158, 0.14);
+  --brand-error: #f28b82;
+  --brand-error-soft: rgba(242, 139, 130, 0.14);
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+}
+
+@theme inline {
+  --color-navy: var(--brand-heading);
+  --color-panel-dark: var(--brand-panel-dark);
+  --color-panel-dark-border: var(--brand-panel-dark-border);
+  --color-btn-primary: var(--brand-btn-primary);
+  --color-btn-primary-hover: var(--brand-btn-primary-hover);
+  --color-btn-primary-text: var(--brand-btn-primary-text);
+
+  --color-bg: var(--brand-bg);
+  --color-surface: var(--brand-surface);
+  --color-surface-muted: var(--brand-surface-muted);
+  --color-surface-warm: var(--brand-surface-warm);
+  --color-accent: var(--brand-accent);
+  --color-accent-hover: var(--brand-accent-hover);
+  --color-accent-soft: var(--brand-accent-soft);
+  --color-gold: var(--brand-gold);
+  --color-ink: var(--brand-ink);
+  --color-slate-text: var(--brand-slate);
+  --color-slate-muted: var(--brand-slate-muted);
+  --color-border-warm: var(--brand-border);
+  --color-border-strong: var(--brand-border-strong);
+  --color-whatsapp: var(--brand-whatsapp);
+  --color-whatsapp-hover: var(--brand-whatsapp-hover);
+  --color-success: var(--brand-success);
+  --color-success-soft: var(--brand-success-soft);
+  --color-error: var(--brand-error);
+  --color-error-soft: var(--brand-error-soft);
+
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--brand-bg);
+  color: var(--brand-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--brand-bg);
+  color: var(--brand-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.002em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+::selection {
+  background-color: var(--brand-accent-soft);
+  color: var(--brand-heading);
+}
+
+/* Offset anchor jumps for sticky navbar */
+section[id],
+div[id] {
+  scroll-margin-top: 5.5rem;
+}

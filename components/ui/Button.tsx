@@ -1,0 +1,109 @@
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import Link from "next/link";
+import { cn } from "@/lib/cn";
+
+export type ButtonVariant =
+  | "primary"
+  | "accent"
+  | "secondary"
+  | "ghost"
+  | "whatsapp";
+
+export type ButtonSize = "sm" | "md" | "lg";
+
+const variantClasses: Record<ButtonVariant, string> = {
+  primary:
+    "bg-btn-primary text-btn-primary-text hover:bg-btn-primary-hover border border-btn-primary shadow-sm",
+  accent:
+    "bg-accent text-white hover:bg-accent-hover border border-accent shadow-sm",
+  secondary:
+    "bg-surface text-navy hover:bg-surface-warm border border-border-strong shadow-xs",
+  ghost:
+    "bg-transparent text-navy hover:bg-surface-muted border border-transparent",
+  whatsapp:
+    "bg-whatsapp text-[#0B1220] hover:bg-whatsapp-hover border border-whatsapp/80 shadow-sm",
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  sm: "px-3.5 py-2 text-sm rounded-xl gap-1.5",
+  md: "px-5 py-2.5 text-sm font-medium rounded-xl gap-2",
+  lg: "px-6 py-3.5 text-base font-medium rounded-xl gap-2.5",
+};
+
+export function getButtonClasses(
+  variant: ButtonVariant = "primary",
+  size: ButtonSize = "md",
+  className?: string
+): string {
+  return cn(
+    "inline-flex items-center justify-center font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer",
+    variantClasses[variant],
+    sizeClasses[size],
+    className
+  );
+}
+
+interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  children: ReactNode;
+}
+
+export function Button({
+  variant = "primary",
+  size = "md",
+  className,
+  children,
+  type = "button",
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      className={getButtonClasses(variant, size, className)}
+      {...props}
+    >
+      {children}
+    </button>
+  );
+}
+
+interface ButtonLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  href: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  external?: boolean;
+  children: ReactNode;
+}
+
+export function ButtonLink({
+  href,
+  variant = "primary",
+  size = "md",
+  external = false,
+  className,
+  children,
+  ...props
+}: ButtonLinkProps) {
+  const classes = getButtonClasses(variant, size, className);
+
+  if (external || href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={classes}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={classes} {...props}>
+      {children}
+    </Link>
+  );
+}
