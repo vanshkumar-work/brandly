@@ -25,16 +25,16 @@ export default function JoinPage({
   searchParams: Promise<{ niche?: string }>;
 }) {
   return (
-    <section className="bg-bg py-12 sm:py-16 lg:py-20">
+    <section className="bg-bg py-14 md:py-16 lg:py-20">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-surface px-3.5 py-1 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
             Creator Onboarding
           </p>
-          <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.15] tracking-tight text-navy sm:text-4xl lg:text-[2.55rem]">
+          <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight lg:text-[2.55rem]">
             Join the Brandly Creator Roster
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-text">
+          <p className="mt-4 text-base leading-[1.7] text-slate-text md:mt-3 md:leading-relaxed">
             One quick 4-step profile unlocks curated paid campaigns, UGC
             briefs, and structured barter product drops. Always free for
             creators.

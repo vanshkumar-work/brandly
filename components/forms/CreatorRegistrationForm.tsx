@@ -172,16 +172,17 @@ export function CreatorRegistrationForm({
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Progress bar & step indicator */}
       <Card padding="sm" className="bg-surface">
-        <div className="mb-3 flex items-center justify-between text-xs font-medium text-slate-muted">
+        <div className="mb-3 flex items-center justify-between gap-3 text-sm font-medium text-slate-muted md:text-xs">
           <span>
-            Step {step + 1} of {STEP_META.length}:{" "}
-            <strong className="text-navy">{STEP_META[step].title}</strong>
+            Step {step + 1} of {STEP_META.length}
+            <span className="hidden md:inline">:</span>{" "}
+            <strong className="block text-navy md:inline">{STEP_META[step].title}</strong>
           </span>
-          <span>{Math.round(((step + 1) / STEP_META.length) * 100)}% complete</span>
+          <span className="shrink-0">{Math.round(((step + 1) / STEP_META.length) * 100)}% complete</span>
         </div>
 
         <div
-          className="h-1.5 w-full overflow-hidden rounded-full bg-surface-muted"
+          className="h-2 w-full overflow-hidden rounded-full bg-surface-muted md:h-1.5"
           role="progressbar"
           aria-valuenow={step + 1}
           aria-valuemin={1}
@@ -193,7 +194,7 @@ export function CreatorRegistrationForm({
           />
         </div>
 
-        <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <ol className="hidden md:mt-4 md:grid md:grid-cols-4 md:gap-2">
           {STEP_META.map((item, idx) => {
             const isCurrent = idx === step;
             const isCompleted = idx < step;
@@ -681,7 +682,7 @@ export function CreatorRegistrationForm({
                     className="mt-1 h-4 w-4 rounded border-border-strong text-navy focus:ring-navy"
                     {...register("consent")}
                   />
-                  <span className="text-xs leading-relaxed text-slate-text sm:text-sm">
+                  <span className="text-sm leading-relaxed text-slate-text">
                     I confirm the details above are accurate and consent to
                     Brandly reviewing my profile for paid and barter brand
                     collaborations in accordance with the{" "}
@@ -722,7 +723,7 @@ export function CreatorRegistrationForm({
           )}
 
           {/* Navigation controls */}
-          <div className="flex flex-col-reverse gap-3 border-t border-border-warm pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col-reverse gap-3 border-t border-border-warm pt-6 md:flex-row md:items-center md:justify-between">
             <div>
               {step > 0 && (
                 <Button
@@ -731,7 +732,7 @@ export function CreatorRegistrationForm({
                   size="md"
                   onClick={handlePrevStep}
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto"
+                  className="w-full md:w-auto"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   <span>Previous</span>
@@ -746,7 +747,7 @@ export function CreatorRegistrationForm({
                   variant="primary"
                   size="md"
                   onClick={handleNextStep}
-                  className="w-full sm:w-auto"
+                  className="w-full md:w-auto"
                 >
                   <span>Continue</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -757,7 +758,7 @@ export function CreatorRegistrationForm({
                   variant="accent"
                   size="lg"
                   disabled={isSubmitting}
-                  className="w-full sm:w-auto"
+                  className="w-full md:w-auto"
                 >
                   {isSubmitting ? (
                     <>

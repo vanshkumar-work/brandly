@@ -16,7 +16,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="border-b border-border-warm bg-surface-warm py-16 sm:py-24"
+      className="border-b border-border-warm bg-surface-warm py-16 md:py-24"
     >
       <Container>
         <FadeIn>
@@ -27,7 +27,7 @@ export function FaqSection() {
           />
         </FadeIn>
 
-        <div className="mx-auto mt-12 max-w-3xl space-y-3.5">
+        <div className="mx-auto mt-10 max-w-3xl space-y-4 md:mt-12 md:space-y-3.5">
           {faqData.items.map((item, idx) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
@@ -43,9 +43,9 @@ export function FaqSection() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-surface-warm/60 cursor-pointer"
+                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-surface-warm/60 md:min-h-0 md:px-6 cursor-pointer"
                     >
-                      <span className="font-heading text-lg font-bold leading-snug tracking-tight text-navy">
+                      <span className="font-heading text-lg font-bold leading-snug tracking-normal text-navy md:tracking-tight">
                         {item.question}
                       </span>
                       <ChevronDown
@@ -78,7 +78,7 @@ export function FaqSection() {
                         transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
-                        <p className="border-t border-border-warm/80 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-text">
+                        <p className="border-t border-border-warm/80 px-5 pb-5 pt-4 text-base leading-relaxed text-slate-text md:px-6 md:text-sm">
                           {item.answer}
                         </p>
                       </motion.div>

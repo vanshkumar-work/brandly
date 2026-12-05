@@ -28,11 +28,11 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2 className="font-heading text-3xl font-bold leading-[1.18] tracking-tight text-navy sm:text-4xl lg:text-[2.45rem] lg:leading-[1.16]">
+      <h2 className="font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.18] md:tracking-tight lg:text-[2.45rem] lg:leading-[1.16]">
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-4 text-base font-normal leading-[1.65] text-slate-text sm:mt-5 sm:text-lg">
+        <p className="mt-4 text-base font-normal leading-[1.7] text-slate-text md:mt-5 md:text-lg md:leading-[1.65]">
           {subtitle}
         </p>
       )}

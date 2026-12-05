@@ -180,7 +180,7 @@ export function ContactForm() {
           variant="primary"
           size="lg"
           disabled={isSubmitting}
-          className="w-full sm:w-auto"
+          className="w-full md:w-auto"
         >
           {isSubmitting ? (
             <>

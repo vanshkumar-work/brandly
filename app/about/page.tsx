@@ -20,21 +20,21 @@ export default function AboutPage() {
   return (
     <>
       {/* Hero / Story */}
-      <section className="border-b border-border-warm bg-bg py-14 sm:py-20">
+      <section className="border-b border-border-warm bg-bg py-16 md:py-20">
         <Container>
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <FadeIn className="lg:col-span-7">
-              <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-3.5 py-1 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+              <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
                 {aboutPageData.eyebrow}
               </p>
-              <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.15] tracking-tight text-navy sm:text-4xl lg:text-[2.7rem] lg:leading-[1.14]">
+              <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight lg:text-[2.7rem] lg:leading-[1.14]">
                 {aboutPageData.title}
               </h1>
-              <p className="mt-4 text-base font-normal leading-[1.65] text-slate-text sm:text-lg">
+              <p className="mt-4 text-base font-normal leading-[1.7] text-slate-text md:text-lg md:leading-[1.65]">
                 {aboutPageData.subtitle}
               </p>
 
-              <div className="mt-7 space-y-4 text-sm font-normal leading-[1.7] text-slate-text sm:text-base">
+              <div className="mt-7 space-y-4 text-base font-normal leading-[1.7] text-slate-text">
                 {aboutPageData.story.map((para) => (
                   <p key={para.slice(0, 24)}>{para}</p>
                 ))}
@@ -53,9 +53,9 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="border-b border-border-warm bg-surface py-14 sm:py-20">
+      <section className="border-b border-border-warm bg-surface py-16 md:py-20">
         <Container>
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2 md:gap-6">
             <FadeIn>
               <Card padding="lg" className="h-full bg-surface-warm">
                 <p className="text-xs font-medium uppercase tracking-[0.08em] text-accent">
@@ -88,7 +88,7 @@ export default function AboutPage() {
       </section>
 
       {/* Core Values */}
-      <section className="border-b border-border-warm bg-bg py-14 sm:py-20">
+      <section className="border-b border-border-warm bg-bg py-16 md:py-20">
         <Container>
           <FadeIn>
             <SectionHeading
@@ -97,7 +97,7 @@ export default function AboutPage() {
             />
           </FadeIn>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4">
             {aboutPageData.values.map((val, idx) => {
               const Icon = valueIcons[idx % valueIcons.length];
               return (
@@ -124,7 +124,7 @@ export default function AboutPage() {
       </section>
 
       {/* Team Section (Placeholders) */}
-      <section className="border-b border-border-warm bg-surface-warm py-14 sm:py-20">
+      <section className="border-b border-border-warm bg-surface-warm py-16 md:py-20">
         <Container>
           <FadeIn>
             <SectionHeading
@@ -134,7 +134,7 @@ export default function AboutPage() {
             />
           </FadeIn>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-4">
             {aboutPageData.team.map((member, idx) => (
               <FadeIn key={member.id} delay={idx * 0.05}>
                 <Card padding="none" className="h-full overflow-hidden">

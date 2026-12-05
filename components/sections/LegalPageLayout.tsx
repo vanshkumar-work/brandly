@@ -24,14 +24,14 @@ export function LegalPageLayout({
   sections,
 }: LegalPageLayoutProps) {
   return (
-    <section className="bg-bg py-14 sm:py-20">
+    <section className="bg-bg py-14 md:py-20">
       <Container>
         <div className="mx-auto max-w-3xl">
           <div className="mb-8">
-            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-3.5 py-1 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
               {eyebrow}
             </p>
-            <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.16] tracking-tight text-navy sm:text-4xl">
+            <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight">
               {title}
             </h1>
             <p className="mt-2 text-xs font-medium text-slate-muted">
@@ -40,19 +40,19 @@ export function LegalPageLayout({
           </div>
 
           <Card padding="lg" className="space-y-8">
-            <p className="text-sm leading-relaxed text-slate-text sm:text-base">
+            <p className="text-base leading-relaxed text-slate-text">
               {intro}
             </p>
 
             {sections.map((section) => (
               <div key={section.heading} className="space-y-2.5 border-t border-border-warm pt-6">
-                <h2 className="font-heading text-xl font-bold leading-snug tracking-tight text-navy">
+                <h2 className="font-heading text-xl font-bold leading-snug tracking-normal text-navy md:tracking-tight">
                   {section.heading}
                 </h2>
                 {section.body.map((para) => (
                   <p
                     key={para.slice(0, 24)}
-                    className="text-sm leading-relaxed text-slate-text sm:text-base"
+                    className="text-base leading-relaxed text-slate-text"
                   >
                     {para}
                   </p>

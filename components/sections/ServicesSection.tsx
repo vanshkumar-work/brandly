@@ -26,7 +26,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="border-b border-border-warm bg-surface-warm py-16 sm:py-24"
+      className="border-b border-border-warm bg-surface-warm py-16 md:py-24"
     >
       <Container>
         <FadeIn>
@@ -37,7 +37,7 @@ export function ServicesSection() {
           />
         </FadeIn>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
           {servicesData.items.map((service, index) => {
             const Icon = iconMap[service.iconName];
             const spanClass =
@@ -63,10 +63,10 @@ export function ServicesSection() {
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-heading text-xl font-bold leading-snug tracking-tight text-navy">
+                    <h3 className="mt-5 font-heading text-xl font-bold leading-snug tracking-normal text-navy md:tracking-tight">
                       {service.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-text">
+                    <p className="mt-2.5 text-base leading-relaxed text-slate-text md:text-sm">
                       {service.description}
                     </p>
                   </div>
@@ -74,7 +74,7 @@ export function ServicesSection() {
                   <div className="mt-6 border-t border-border-warm/80 pt-4">
                     <Link
                       href="/brands"
-                      className="inline-flex items-center gap-1.5 text-sm font-medium text-navy transition-colors hover:text-accent"
+                      className="inline-flex min-h-11 items-center gap-1.5 text-base font-medium text-navy transition-colors hover:text-accent md:min-h-0 md:text-sm"
                     >
                       <span>Plan a campaign</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

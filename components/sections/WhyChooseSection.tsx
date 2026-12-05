@@ -23,7 +23,7 @@ const featureIconMap: Record<FeatureItem["iconName"], typeof ShieldCheck> = {
 
 export function WhyChooseSection() {
   return (
-    <section className="border-b border-border-warm bg-surface py-16 sm:py-24">
+    <section className="border-b border-border-warm bg-surface py-16 md:py-24">
       <Container>
         <FadeIn>
           <SectionHeading
@@ -33,7 +33,7 @@ export function WhyChooseSection() {
           />
         </FadeIn>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {whyChooseData.items.map((feature, index) => {
             const Icon = featureIconMap[feature.iconName];
             return (
@@ -48,10 +48,10 @@ export function WhyChooseSection() {
                   >
                     <Icon className="h-5 w-5 text-accent" />
                   </span>
-                  <h3 className="mt-4 font-heading text-xl font-bold leading-snug tracking-tight text-navy">
+                  <h3 className="mt-4 font-heading text-xl font-bold leading-snug tracking-normal text-navy md:tracking-tight">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-text">
+                  <p className="mt-2 text-base leading-relaxed text-slate-text md:text-sm">
                     {feature.description}
                   </p>
                 </Card>

@@ -21,20 +21,20 @@ const brandHighlights = [
 
 export default function BrandsPage() {
   return (
-    <section className="bg-bg py-12 sm:py-16 lg:py-20">
+    <section className="bg-bg py-14 md:py-16 lg:py-20">
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left editorial column */}
           <div className="space-y-6 lg:col-span-5">
-            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-3.5 py-1 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
               For Brands &amp; Marketing Teams
             </p>
 
-            <h1 className="font-heading text-3xl font-bold leading-[1.15] tracking-tight text-navy sm:text-4xl lg:text-[2.55rem] lg:leading-[1.14]">
+            <h1 className="font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight lg:text-[2.55rem] lg:leading-[1.14]">
               Creator campaigns built for trust, craft, and measurable ROI.
             </h1>
 
-            <p className="text-base leading-relaxed text-slate-text">
+            <p className="text-base leading-[1.7] text-slate-text md:leading-relaxed">
               Whether you&apos;re seeding 50 products to micro-creators or
               running a multi-tier paid launch, Brandly handles discovery,
               vetting, contracting, logistics, and performance reporting.

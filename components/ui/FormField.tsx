@@ -29,11 +29,11 @@ export function FormField({
   className,
 }: FormFieldProps) {
   return (
-    <div className={cn("space-y-1.5", className)}>
+    <div className={cn("space-y-2 md:space-y-1.5", className)}>
       <div className="flex items-baseline justify-between gap-2">
         <label
           htmlFor={htmlFor}
-          className="block text-sm font-medium text-navy"
+          className="block text-base font-medium text-navy md:text-sm"
         >
           {label}
           {required && (
@@ -48,12 +48,12 @@ export function FormField({
       </div>
       {children}
       {hint && !error && (
-        <p className="text-xs text-slate-muted">{hint}</p>
+        <p className="text-sm text-slate-muted md:text-xs">{hint}</p>
       )}
       {error && (
         <p
           role="alert"
-          className="text-xs font-medium text-error"
+          className="text-sm font-medium text-error md:text-xs"
         >
           {error}
         </p>
@@ -63,7 +63,7 @@ export function FormField({
 }
 
 const baseInputClasses =
-  "w-full rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-navy placeholder:text-slate-muted/70 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-surface-muted";
+  "min-h-[52px] w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-base text-navy placeholder:text-slate-muted/70 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-surface-muted md:min-h-0 md:px-3.5 md:py-2.5 md:text-sm";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
@@ -167,7 +167,7 @@ export function MultiSelectChips({
             onClick={() => toggle(option)}
             aria-pressed={selected}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
+              "min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors cursor-pointer md:min-h-0 md:px-3.5 md:py-1.5",
               selected
                 ? "border-btn-primary bg-btn-primary text-btn-primary-text"
                 : "border-border-strong bg-surface text-slate-text hover:border-navy/40 hover:bg-surface-warm"

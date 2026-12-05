@@ -107,7 +107,22 @@ export function Navbar() {
     >
       <Container>
         <div className="flex h-16 items-center justify-between gap-4 sm:h-[74px]">
-          <BrandLogo size="md" priority />
+          {/* Mobile & tablet logo button: toggles the mobile navigation menu */}
+          <button
+            type="button"
+            onClick={() => setOpenForPath(mobileOpen ? null : pathname)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
+            className="inline-flex min-h-12 min-w-12 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy lg:hidden cursor-pointer"
+          >
+            <BrandLogo size="md" linked={false} priority />
+          </button>
+
+          {/* Desktop logo link: navigates to Home */}
+          <div className="hidden lg:inline-flex">
+            <BrandLogo size="md" priority />
+          </div>
 
           <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
             {siteConfig.navLinks.map((item) => {
@@ -151,7 +166,7 @@ export function Navbar() {
             </ButtonLink>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2.5 lg:hidden">
             <ThemeToggle />
             <button
               type="button"
@@ -159,7 +174,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-warm bg-surface text-navy transition-colors hover:bg-surface-muted cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-warm bg-surface text-navy transition-colors hover:bg-surface-muted md:h-10 md:w-10 cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -170,24 +185,31 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-border-warm bg-bg px-4 py-5 shadow-md lg:hidden"
+          className="border-t border-border-warm bg-bg px-5 py-6 shadow-md lg:hidden"
         >
           <Container className="px-0">
-            <div className="mb-4 flex items-center justify-between border-b border-border-warm pb-3">
-              <BrandLogo size="sm" />
+            <div className="mb-5 flex items-center justify-between border-b border-border-warm pb-4">
+              <BrandLogo size="sm" onLinkClick={() => setOpenForPath(null)} />
               <ThemeToggle showLabel />
             </div>
 
-            <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
+            <nav aria-label="Mobile navigation" className="flex flex-col space-y-2">
               {siteConfig.navLinks.map((item) => {
                 const active = isLinkActive(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    onClick={() => setOpenForPath(null)}
+                    onClick={() => {
+                      setOpenForPath(null);
+                      if (item.href === "/") {
+                        setActiveHash("");
+                      } else if (item.href.startsWith("/#")) {
+                        setActiveHash(item.href);
+                      }
+                    }}
                     className={cn(
-                      "rounded-xl px-3.5 py-2.5 text-base font-medium transition-colors",
+                      "flex min-h-12 items-center rounded-xl px-4 py-3 text-lg font-medium transition-colors",
                       active
                         ? "bg-surface-muted text-navy"
                         : "text-slate-text hover:bg-surface-muted/70 hover:text-navy"
@@ -197,7 +219,7 @@ export function Navbar() {
                   </Link>
                 );
               })}
-              <div className="pt-3">
+              <div className="pt-4">
                 <ButtonLink
                   href="/join"
                   variant="primary"

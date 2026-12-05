@@ -49,10 +49,10 @@ export function CookieBanner() {
   return (
     <aside
       aria-label="Cookie preference notice"
-      className="fixed bottom-20 left-4 right-4 z-40 max-w-md rounded-2xl border border-border-warm bg-surface p-4 shadow-[var(--shadow-card)] md:bottom-6 md:left-20 md:right-auto"
+      className="fixed bottom-[156px] left-5 right-5 z-40 max-w-md rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-card)] md:bottom-6 md:left-20 md:right-auto md:p-4"
     >
       <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1.5 text-xs leading-relaxed text-slate-text">
+        <div className="space-y-1.5 text-sm leading-relaxed text-slate-text md:text-xs">
           <p className="font-semibold text-navy">Your privacy matters</p>
           <p>
             Brandly uses minimal essential cookies to keep forms smooth and
@@ -70,23 +70,23 @@ export function CookieBanner() {
           type="button"
           onClick={() => dismiss("essential")}
           aria-label="Dismiss cookie notice"
-          className="rounded-lg p-1 text-slate-muted hover:bg-surface-muted hover:text-navy cursor-pointer"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-slate-muted hover:bg-surface-muted hover:text-navy md:h-auto md:w-auto md:p-1 cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
-      <div className="mt-3 flex items-center gap-2">
+      <div className="mt-4 flex items-center gap-2.5 md:mt-3 md:gap-2">
         <button
           type="button"
           onClick={() => dismiss("accepted")}
-          className="rounded-xl bg-btn-primary px-3.5 py-1.5 text-xs font-medium text-btn-primary-text transition-colors hover:bg-btn-primary-hover cursor-pointer"
+          className="min-h-11 rounded-xl bg-btn-primary px-4 py-2 text-sm font-medium text-btn-primary-text transition-colors hover:bg-btn-primary-hover md:min-h-0 md:px-3.5 md:py-1.5 md:text-xs cursor-pointer"
         >
           Accept
         </button>
         <button
           type="button"
           onClick={() => dismiss("essential")}
-          className="rounded-xl border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-slate-text transition-colors hover:bg-surface-warm cursor-pointer"
+          className="min-h-11 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-slate-text transition-colors hover:bg-surface-warm md:min-h-0 md:px-3.5 md:py-1.5 md:text-xs cursor-pointer"
         >
           Essential only
         </button>

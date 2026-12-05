@@ -6,7 +6,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label={trustLogosData.heading}
-      className="border-b border-border-warm bg-surface py-10 sm:py-12"
+      className="border-b border-border-warm bg-surface py-14 md:py-12"
     >
       <Container>
         <FadeIn>
@@ -16,11 +16,11 @@ export function TrustStrip() {
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-8 grid grid-cols-2 gap-4 md:mt-7 md:grid-cols-3 lg:grid-cols-6">
             {trustLogosData.logos.map((brand) => (
               <div
                 key={brand.id}
-                className="flex flex-col items-center justify-center rounded-xl border border-border-warm/80 bg-surface-warm/60 px-4 py-4 text-center transition-colors hover:border-border-strong"
+                className="flex flex-col items-center justify-center rounded-xl border border-border-warm/80 bg-surface-warm/60 px-4 py-5 text-center transition-colors hover:border-border-strong md:py-4"
               >
                 <span className="text-base font-semibold tracking-normal text-navy/85">
                   {brand.name}

@@ -40,7 +40,7 @@ export function ThemeToggle({ showLabel = false, className }: ThemeToggleProps) 
       title={mounted ? (isDark ? "Light mode" : "Dark mode") : "Toggle theme"}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-xl border border-border-warm bg-surface text-navy transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer",
-        showLabel ? "px-3.5 py-2.5 text-sm font-medium" : "h-10 w-10",
+        showLabel ? "min-h-12 px-4 py-3 text-base font-medium md:min-h-0 md:px-3.5 md:py-2.5 md:text-sm" : "h-11 w-11 md:h-10 md:w-10",
         className
       )}
     >

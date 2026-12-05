@@ -30,7 +30,7 @@ const categoryIcons: Record<CategoryItem["iconName"], typeof Shirt> = {
 
 export function CategoriesSection() {
   return (
-    <section className="border-b border-border-warm bg-bg py-16 sm:py-24">
+    <section className="border-b border-border-warm bg-bg py-16 md:py-24">
       <Container>
         <FadeIn>
           <SectionHeading
@@ -40,14 +40,14 @@ export function CategoriesSection() {
           />
         </FadeIn>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 md:mt-12 md:grid-cols-2 md:gap-4 lg:grid-cols-3">
           {categoriesData.items.map((cat, index) => {
             const Icon = categoryIcons[cat.iconName];
             return (
               <FadeIn key={cat.id} delay={index * 0.03}>
                 <Link
                   href={`/join?niche=${encodeURIComponent(cat.name)}`}
-                  className="group flex items-center justify-between gap-4 rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[var(--shadow-card)]"
+                  className="group flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[var(--shadow-card)]"
                 >
                   <div className="flex items-center gap-4">
                     <span
@@ -57,10 +57,10 @@ export function CategoriesSection() {
                       <Icon className="h-5 w-5" />
                     </span>
                     <div>
-                      <h3 className="font-heading text-lg font-bold tracking-tight text-navy">
+                      <h3 className="font-heading text-lg font-bold tracking-normal text-navy md:tracking-tight">
                         {cat.name}
                       </h3>
-                      <p className="text-xs text-slate-text">{cat.subtitle}</p>
+                      <p className="text-sm text-slate-text md:text-xs">{cat.subtitle}</p>
                     </div>
                   </div>
                   <ArrowUpRight

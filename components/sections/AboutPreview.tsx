@@ -9,7 +9,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function AboutPreview() {
   return (
-    <section className="border-b border-border-warm bg-bg py-16 sm:py-24">
+    <section className="border-b border-border-warm bg-bg py-16 md:py-24">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <FadeIn className="lg:col-span-5">
@@ -37,17 +37,17 @@ export function AboutPreview() {
               title={aboutPreviewData.title}
             />
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-text">
+            <div className="mt-8 space-y-4 text-base leading-[1.7] text-slate-text md:mt-6 md:leading-relaxed">
               {aboutPreviewData.paragraphs.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
             </div>
 
-            <ul className="mt-6 space-y-3">
+            <ul className="mt-7 space-y-3.5 md:mt-6 md:space-y-3">
               {aboutPreviewData.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm font-medium text-navy"
+                  className="flex items-start gap-3 text-base font-medium leading-relaxed text-navy md:text-sm"
                 >
                   <span
                     className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"

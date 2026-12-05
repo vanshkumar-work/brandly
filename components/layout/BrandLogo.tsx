@@ -7,6 +7,7 @@ interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
   linked?: boolean;
   priority?: boolean;
+  onLinkClick?: () => void;
   className?: string;
 }
 
@@ -20,6 +21,7 @@ export function BrandLogo({
   size = "md",
   linked = true,
   priority = false,
+  onLinkClick,
   className,
 }: BrandLogoProps) {
   const imageElement = (
@@ -32,7 +34,7 @@ export function BrandLogo({
     >
       <Image
         src={LOGO_PATH}
-        alt={`${siteConfig.name} — Influence. Connect. Grow.`}
+        alt="Brandly logo"
         width={740}
         height={604}
         priority={priority}
@@ -49,6 +51,7 @@ export function BrandLogo({
   return (
     <Link
       href="/"
+      onClick={onLinkClick}
       aria-label={`${siteConfig.name} Home`}
       className="inline-flex items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
     >

@@ -38,7 +38,7 @@ export function WhatsAppCommunityCard({
     return (
       <div
         className={cn(
-          "rounded-2xl border p-4",
+          "rounded-2xl border p-5",
           inverted
             ? "border-white/15 bg-white/5 text-white"
             : "border-border-warm bg-surface text-navy shadow-[var(--shadow-soft)]",
@@ -53,10 +53,10 @@ export function WhatsAppCommunityCard({
             <Users className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Creator WhatsApp Community</p>
+            <p className="text-base font-semibold md:text-sm">Creator WhatsApp Community</p>
             <p
               className={cn(
-                "mt-0.5 text-xs leading-relaxed",
+                "mt-1 text-sm leading-relaxed md:mt-0.5 md:text-xs",
                 inverted ? "text-white/75" : "text-slate-text"
               )}
             >
@@ -67,7 +67,7 @@ export function WhatsAppCommunityCard({
               target="_blank"
               rel="noopener noreferrer"
               className={cn(
-                "mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold underline-offset-4 hover:underline",
+                "mt-2.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline-offset-4 hover:underline md:min-h-0 md:text-xs",
                 inverted ? "text-whatsapp" : "text-navy"
               )}
             >
@@ -83,11 +83,11 @@ export function WhatsAppCommunityCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] sm:p-6",
+        "rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] md:p-6",
         className
       )}
     >
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-4">
         <div className="flex items-start gap-3.5">
           <span
             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-whatsapp/18 text-navy"
@@ -96,10 +96,10 @@ export function WhatsAppCommunityCard({
             <Users className="h-5 w-5 text-success" />
           </span>
           <div>
-            <h3 className="font-heading text-lg font-bold tracking-tight text-navy">
+            <h3 className="font-heading text-lg font-bold tracking-normal text-navy md:tracking-tight">
               Join our WhatsApp Community
             </h3>
-            <p className="mt-1 text-sm text-slate-text">
+            <p className="mt-1 text-base leading-relaxed text-slate-text md:text-sm">
               Get early access to curated paid & barter campaign drops and connect
               with fellow vetted creators.
             </p>
@@ -109,7 +109,7 @@ export function WhatsAppCommunityCard({
           href={WHATSAPP_COMMUNITY_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-whatsapp/70 bg-whatsapp px-5 py-2.5 text-sm font-semibold text-[#0B1220] transition-colors hover:bg-whatsapp-hover"
+          className="inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-whatsapp/70 bg-whatsapp px-6 py-3.5 text-base font-semibold text-[#0B1220] transition-colors hover:bg-whatsapp-hover md:min-h-0 md:w-auto md:px-5 md:py-2.5 md:text-sm"
         >
           <span>Join Community</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
