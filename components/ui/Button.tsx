@@ -13,13 +13,13 @@ export type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-btn-primary text-btn-primary-text hover:bg-btn-primary-hover border border-btn-primary shadow-sm",
+    "bg-btn-primary text-btn-primary-text hover:bg-btn-primary-hover border border-btn-primary shadow-sm dark:focus-visible:outline-[#E08A6B]",
   accent:
-    "bg-accent text-white hover:bg-accent-hover border border-accent shadow-sm",
+    "bg-accent text-white hover:bg-accent-hover border border-accent shadow-sm dark:text-[#0B1220] dark:font-semibold dark:focus-visible:outline-[#E08A6B]",
   secondary:
-    "bg-surface text-navy hover:bg-surface-warm border border-border-strong shadow-xs",
+    "bg-surface text-navy hover:bg-surface-warm border border-border-strong shadow-xs dark:bg-transparent dark:border-[#22304A] dark:text-[#F1EEE9] dark:hover:border-[#3B5178] dark:hover:bg-[#1A2438]/60",
   ghost:
-    "bg-transparent text-navy hover:bg-surface-muted border border-transparent",
+    "bg-transparent text-navy hover:bg-surface-muted border border-transparent dark:hover:bg-[#1A2438]",
   whatsapp:
     "bg-whatsapp text-[#0B1220] hover:bg-whatsapp-hover border border-whatsapp/80 shadow-sm",
 };

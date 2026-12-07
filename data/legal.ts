@@ -19,7 +19,7 @@ export const privacyPolicyData = {
       heading: "2. How We Use Your Information",
       body: [
         "We use creator information solely to evaluate eligibility for our talent roster, match creators with relevant paid or barter brand campaigns, coordinate product dispatches or payouts, and invite approved creators to our WhatsApp community.",
-        "We use brand enquiry details to prepare curated creator shortlists, communicate campaign proposals, and deliver campaign management services.",
+        "We use brand enquiry details to prepare curated creator shortlists, communicate campaign proposals, and deliver campaign management services. Form endpoints also process request metadata transiently for automated anti-spam and rate-limiting protection.",
       ],
     },
     {
@@ -31,7 +31,7 @@ export const privacyPolicyData = {
     {
       heading: "4. Cookies & Local Preferences",
       body: [
-        "We use minimal essential browser storage to remember your cookie consent preference and improve site navigation. We do not use intrusive third-party ad trackers without consent.",
+        "Browser localStorage is limited strictly to essential interface preferences (your selected light/dark theme and cookie notice acknowledgement) and never stores personal form data. No third-party advertising or analytics tracking scripts are loaded.",
       ],
     },
     {

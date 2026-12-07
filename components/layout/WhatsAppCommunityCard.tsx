@@ -23,7 +23,7 @@ export function WhatsAppCommunityCard({
           "inline-flex items-center justify-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy",
           inverted
             ? "border-white/25 bg-white/10 text-white hover:bg-white/15"
-            : "border-whatsapp/60 bg-whatsapp/15 text-navy hover:bg-whatsapp/25",
+            : "border-whatsapp/60 bg-whatsapp/15 text-navy hover:bg-whatsapp/25 dark:border-[#25D366]/50 dark:bg-[#25D366]/15 dark:text-[#F1EEE9] dark:hover:bg-[#25D366]/25",
           className
         )}
       >
@@ -83,7 +83,7 @@ export function WhatsAppCommunityCard({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] md:p-6",
+        "rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] dark:border-[#22304A] dark:bg-[#131C2E] md:p-6",
         className
       )}
     >

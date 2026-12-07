@@ -27,7 +27,7 @@ export function BrandLogo({
   const imageElement = (
     <span
       className={cn(
-        "inline-flex items-center overflow-hidden rounded-xl border border-border-warm bg-black p-1 shadow-[var(--shadow-soft)] dark:border-[#22304A]",
+        "inline-flex items-center overflow-hidden rounded-xl border border-border-warm bg-black p-1 shadow-[var(--shadow-soft)] dark:border-[#2A3A57] dark:shadow-[0_2px_10px_rgba(0,0,0,0.45)]",
         sizeClasses[size],
         className
       )}

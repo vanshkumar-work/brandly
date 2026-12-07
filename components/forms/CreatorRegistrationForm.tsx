@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -61,6 +61,12 @@ export function CreatorRegistrationForm({
   const [step, setStep] = useState(0);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [websiteTrap, setWebsiteTrap] = useState("");
+  const formStartedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   const {
     register,
@@ -110,7 +116,10 @@ export function CreatorRegistrationForm({
   async function onSubmit(data: CreatorFormValues) {
     setSubmitError(null);
     try {
-      const response = await submitCreatorForm(data);
+      const response = await submitCreatorForm(data, {
+        website: websiteTrap,
+        formStartedAt: formStartedAtRef.current,
+      });
       setSubmittedRef(response.referenceId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
@@ -126,7 +135,7 @@ export function CreatorRegistrationForm({
     return (
       <Card padding="lg" className="mx-auto max-w-2xl">
         <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success dark:bg-[#4F9E72]/20 dark:text-[#74C69D]">
             <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
           </div>
           <p className="mt-4 text-xs font-medium uppercase tracking-[0.08em] text-accent">
@@ -146,7 +155,7 @@ export function CreatorRegistrationForm({
           <WhatsAppCommunityCard variant="card" />
         </div>
 
-        <div className="mt-6 flex flex-col items-center justify-center gap-3 border-t border-border-warm pt-6 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-center gap-3 border-t border-border-warm pt-6 dark:border-[#22304A] sm:flex-row">
           <ButtonLink href="/" variant="secondary" size="md">
             Back to Home
           </ButtonLink>
@@ -155,6 +164,8 @@ export function CreatorRegistrationForm({
             size="md"
             onClick={() => {
               reset();
+              setWebsiteTrap("");
+              formStartedAtRef.current = Date.now();
               setSubmittedRef(null);
               setStep(0);
             }}
@@ -171,8 +182,8 @@ export function CreatorRegistrationForm({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {/* Progress bar & step indicator */}
-      <Card padding="sm" className="bg-surface">
-        <div className="mb-3 flex items-center justify-between gap-3 text-sm font-medium text-slate-muted md:text-xs">
+      <Card padding="sm" className="bg-surface dark:border-[#22304A] dark:bg-[#131C2E]">
+        <div className="mb-3 flex items-center justify-between gap-3 text-sm font-medium text-slate-muted dark:text-[#A8B3C7] md:text-xs">
           <span>
             Step {step + 1} of {STEP_META.length}
             <span className="hidden md:inline">:</span>{" "}
@@ -182,14 +193,14 @@ export function CreatorRegistrationForm({
         </div>
 
         <div
-          className="h-2 w-full overflow-hidden rounded-full bg-surface-muted md:h-1.5"
+          className="h-2 w-full overflow-hidden rounded-full bg-surface-muted dark:bg-[#22304A] md:h-1.5"
           role="progressbar"
           aria-valuenow={step + 1}
           aria-valuemin={1}
           aria-valuemax={STEP_META.length}
         >
           <div
-            className="h-full rounded-full bg-accent transition-all duration-300"
+            className="h-full rounded-full bg-accent transition-all duration-300 dark:bg-[#E08A6B]"
             style={{ width: `${((step + 1) / STEP_META.length) * 100}%` }}
           />
         </div>
@@ -207,20 +218,20 @@ export function CreatorRegistrationForm({
                   className={cn(
                     "flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors",
                     isCurrent
-                      ? "border-btn-primary bg-btn-primary text-btn-primary-text"
+                      ? "border-btn-primary bg-btn-primary text-btn-primary-text dark:border-[#E08A6B] dark:bg-[#1E2C47] dark:text-[#F1EEE9]"
                       : isCompleted
-                        ? "border-border-strong bg-surface-warm text-navy hover:border-navy/40 cursor-pointer"
-                        : "border-border-warm bg-bg text-slate-muted opacity-70 cursor-not-allowed"
+                        ? "border-border-strong bg-surface-warm text-navy hover:border-navy/40 cursor-pointer dark:border-[#34496E] dark:bg-[#0F172A] dark:text-[#F1EEE9] dark:hover:border-[#E08A6B]/60 dark:hover:bg-[#1A2438]"
+                        : "border-border-warm bg-bg text-slate-muted opacity-70 cursor-not-allowed dark:border-[#22304A] dark:bg-[#0B1220] dark:text-[#8794AB] dark:opacity-100"
                   )}
                 >
                   <span
                     className={cn(
                       "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
                       isCurrent
-                        ? "bg-btn-primary-text/15 text-btn-primary-text"
+                        ? "bg-btn-primary-text/15 text-btn-primary-text dark:bg-[#E08A6B] dark:text-[#0B1220]"
                         : isCompleted
-                          ? "bg-success-soft text-success"
-                          : "bg-surface-muted text-slate-muted"
+                          ? "bg-success-soft text-success dark:bg-[#4F9E72]/20 dark:text-[#74C69D]"
+                          : "bg-surface-muted text-slate-muted dark:bg-[#1A2438] dark:text-[#8794AB]"
                     )}
                   >
                     {isCompleted ? <Check className="h-3.5 w-3.5" /> : item.number}
@@ -230,7 +241,9 @@ export function CreatorRegistrationForm({
                     <p
                       className={cn(
                         "hidden truncate text-[10px] sm:block",
-                        isCurrent ? "text-btn-primary-text/75" : "text-slate-muted"
+                        isCurrent
+                          ? "text-btn-primary-text/75 dark:text-[#A8B3C7]"
+                          : "text-slate-muted dark:text-[#8794AB]"
                       )}
                     >
                       {item.subtitle}
@@ -245,7 +258,11 @@ export function CreatorRegistrationForm({
 
       {/* Main form card */}
       <Card padding="lg">
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+        <form
+          onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+          noValidate
+          className="space-y-6"
+        >
           {/* STEP 1: Basic info */}
           {step === 0 && (
             <div className="space-y-5">
@@ -268,6 +285,7 @@ export function CreatorRegistrationForm({
                 >
                   <Input
                     id="fullName"
+                    autoComplete="name"
                     placeholder="e.g. Riya Sharma"
                     hasError={Boolean(errors.fullName)}
                     {...register("fullName")}
@@ -283,6 +301,7 @@ export function CreatorRegistrationForm({
                   <Input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     placeholder="you@example.com"
                     hasError={Boolean(errors.email)}
                     {...register("email")}
@@ -299,6 +318,7 @@ export function CreatorRegistrationForm({
                   <Input
                     id="phone"
                     type="tel"
+                    autoComplete="tel"
                     placeholder="+91 98765 43210"
                     hasError={Boolean(errors.phone)}
                     {...register("phone")}
@@ -313,6 +333,7 @@ export function CreatorRegistrationForm({
                 >
                   <Input
                     id="city"
+                    autoComplete="address-level2"
                     placeholder="e.g. Mumbai, Bengaluru, Delhi"
                     hasError={Boolean(errors.city)}
                     {...register("city")}
@@ -396,6 +417,7 @@ export function CreatorRegistrationForm({
                   <Input
                     id="youtubeLink"
                     type="url"
+                    autoComplete="url"
                     placeholder="https://youtube.com/@yourchannel"
                     hasError={Boolean(errors.youtubeLink)}
                     {...register("youtubeLink")}
@@ -541,15 +563,17 @@ export function CreatorRegistrationForm({
                             className={cn(
                               "rounded-xl border p-3.5 text-left transition-colors cursor-pointer",
                               selected
-                                ? "border-btn-primary bg-btn-primary text-btn-primary-text"
-                                : "border-border-strong bg-surface hover:bg-surface-warm"
+                                ? "border-btn-primary bg-btn-primary text-btn-primary-text dark:border-[#E08A6B] dark:bg-[#E08A6B]/18 dark:text-[#F1EEE9]"
+                                : "border-border-strong bg-surface hover:bg-surface-warm dark:border-[#22304A] dark:bg-[#0F172A] dark:text-[#F1EEE9] dark:hover:border-[#34496E] dark:hover:bg-[#1A2438]"
                             )}
                           >
                             <p className="text-sm font-semibold">{option}</p>
                             <p
                               className={cn(
                                 "mt-0.5 text-xs",
-                                selected ? "text-btn-primary-text/80" : "text-slate-muted"
+                                selected
+                                  ? "text-btn-primary-text/80 dark:text-[#F1EEE9]/85"
+                                  : "text-slate-muted dark:text-[#8794AB]"
                               )}
                             >
                               {sub}
@@ -675,11 +699,11 @@ export function CreatorRegistrationForm({
                 />
               </div>
 
-              <div className="rounded-2xl border border-border-warm bg-surface-warm p-4">
+              <div className="rounded-2xl border border-border-warm bg-surface-warm p-4 dark:border-[#22304A] dark:bg-[#0F172A]">
                 <label className="flex cursor-pointer items-start gap-3">
                   <input
                     type="checkbox"
-                    className="mt-1 h-4 w-4 rounded border-border-strong text-navy focus:ring-navy"
+                    className="mt-1 h-4 w-4 rounded border-border-strong text-navy focus:ring-navy dark:border-[#34496E] dark:bg-[#0B1220] dark:accent-[#E08A6B] dark:focus:ring-[#E08A6B]"
                     {...register("consent")}
                   />
                   <span className="text-sm leading-relaxed text-slate-text">
@@ -689,6 +713,7 @@ export function CreatorRegistrationForm({
                     <Link
                       href="/privacy"
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="font-medium text-navy underline underline-offset-2 hover:text-accent"
                     >
                       Privacy Policy
@@ -697,6 +722,7 @@ export function CreatorRegistrationForm({
                     <Link
                       href="/terms"
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="font-medium text-navy underline underline-offset-2 hover:text-accent"
                     >
                       Terms of Service
@@ -714,7 +740,7 @@ export function CreatorRegistrationForm({
               {submitError && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-error/30 bg-error-soft px-4 py-3 text-sm text-error"
+                  className="rounded-xl border border-error/30 bg-error-soft px-4 py-3 text-sm text-error dark:border-[#F08A8A]/40 dark:bg-[#F08A8A]/14 dark:text-[#F08A8A]"
                 >
                   {submitError}
                 </div>
@@ -723,7 +749,7 @@ export function CreatorRegistrationForm({
           )}
 
           {/* Navigation controls */}
-          <div className="flex flex-col-reverse gap-3 border-t border-border-warm pt-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-col-reverse gap-3 border-t border-border-warm pt-6 dark:border-[#22304A] md:flex-row md:items-center md:justify-between">
             <div>
               {step > 0 && (
                 <Button
@@ -778,6 +804,22 @@ export function CreatorRegistrationForm({
               )}
             </div>
           </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0 !m-0"
+          >
+            <label htmlFor="creator-website">Website</label>
+            <input
+              id="creator-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={websiteTrap}
+              onChange={(e) => setWebsiteTrap(e.target.value)}
+            />
+          </div>
         </form>
       </Card>
     </div>
@@ -794,8 +836,8 @@ function ReviewBlock({
   items: Array<{ label: string; value: string }>;
 }) {
   return (
-    <div className="rounded-2xl border border-border-warm bg-bg p-5">
-      <div className="mb-3 flex items-center justify-between gap-2 border-b border-border-warm pb-2.5">
+    <div className="rounded-2xl border border-border-warm bg-bg p-5 dark:border-[#22304A] dark:bg-[#0F172A]">
+      <div className="mb-3 flex items-center justify-between gap-2 border-b border-border-warm pb-2.5 dark:border-[#22304A]">
         <h3 className="font-heading text-base font-bold tracking-tight text-navy">{title}</h3>
         <button
           type="button"
@@ -809,10 +851,10 @@ function ReviewBlock({
       <dl className="grid gap-3 sm:grid-cols-2">
         {items.map((item) => (
           <div key={item.label}>
-            <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-muted">
+            <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-muted dark:text-[#8794AB]">
               {item.label}
             </dt>
-            <dd className="mt-0.5 break-words text-sm font-medium text-navy">
+            <dd className="mt-0.5 break-words text-sm font-medium text-navy dark:text-[#F1EEE9]">
               {item.value}
             </dd>
           </div>

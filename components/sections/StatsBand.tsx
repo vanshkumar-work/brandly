@@ -36,14 +36,14 @@ function AnimatedCounter({ item }: { item: StatItem }) {
   return (
     <div
       ref={ref}
-      className="rounded-2xl border border-white/12 bg-white/5 p-5 text-center md:p-6 md:text-left"
+      className="rounded-2xl border border-white/12 bg-white/5 p-5 text-center dark:border-[#22304A] dark:bg-[#131C2E] md:p-6 md:text-left"
     >
-      <p className="font-heading text-2xl font-bold tabular-nums tracking-normal text-white sm:text-3xl md:tracking-tight lg:text-4xl">
+      <p className="font-heading text-2xl font-bold tabular-nums tracking-normal text-white dark:text-[#F1EEE9] sm:text-3xl md:tracking-tight lg:text-4xl">
         <span>{shownValue.toLocaleString("en-US")}</span>
         <span className="text-accent">{item.suffix}</span>
       </p>
-      <p className="mt-2 text-sm font-medium text-white/95">{item.label}</p>
-      <p className="mt-1 text-xs leading-relaxed text-white/65">{item.helperText}</p>
+      <p className="mt-2 text-sm font-medium text-white/95 dark:text-[#F1EEE9]">{item.label}</p>
+      <p className="mt-1 text-xs leading-relaxed text-white/65 dark:text-[#A8B3C7]">{item.helperText}</p>
     </div>
   );
 }

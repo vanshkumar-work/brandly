@@ -19,7 +19,7 @@ export default function ContactPage() {
     <section className="bg-bg py-14 md:py-16 lg:py-20">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+          <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent dark:border-[#22304A] dark:bg-[#131C2E]">
             Contact Brandly
           </p>
           <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight lg:text-[2.55rem]">
@@ -88,7 +88,7 @@ export default function ContactPage() {
                 </li>
               </ul>
 
-              <div className="border-t border-border-warm pt-5">
+              <div className="border-t border-border-warm pt-5 dark:border-[#22304A]">
                 <ButtonLink
                   href={getWhatsAppUrl()}
                   variant="whatsapp"

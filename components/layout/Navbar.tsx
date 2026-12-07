@@ -101,8 +101,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 w-full border-b transition-colors duration-200",
         scrolled
-          ? "border-border-warm bg-bg/95 backdrop-blur-md shadow-[var(--shadow-soft)]"
-          : "border-transparent bg-bg/85 backdrop-blur-sm"
+          ? "border-border-warm bg-bg/95 backdrop-blur-md shadow-[var(--shadow-soft)] dark:border-[#22304A] dark:bg-[#0B1220]/90"
+          : "border-transparent bg-bg/85 backdrop-blur-sm dark:border-[#22304A]/70 dark:bg-[#0B1220]/85"
       )}
     >
       <Container>
@@ -142,8 +142,8 @@ export function Navbar() {
                   className={cn(
                     "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                     active
-                      ? "bg-surface-muted text-navy"
-                      : "text-slate-text hover:bg-surface-muted/60 hover:text-navy"
+                      ? "bg-surface-muted text-navy dark:bg-[#131C2E]"
+                      : "text-slate-text hover:bg-surface-muted/60 hover:text-navy dark:hover:bg-[#1A2438]/70"
                   )}
                 >
                   {item.label}
@@ -174,7 +174,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-warm bg-surface text-navy transition-colors hover:bg-surface-muted md:h-10 md:w-10 cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border-warm bg-surface text-navy transition-colors hover:bg-surface-muted dark:border-[#22304A] dark:bg-[#131C2E] dark:hover:bg-[#1A2438] md:h-10 md:w-10 cursor-pointer"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -185,10 +185,10 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-border-warm bg-bg px-5 py-6 shadow-md lg:hidden"
+          className="border-t border-border-warm bg-bg px-5 py-6 shadow-md dark:border-[#22304A] dark:bg-[#131C2E] lg:hidden"
         >
           <Container className="px-0">
-            <div className="mb-5 flex items-center justify-between border-b border-border-warm pb-4">
+            <div className="mb-5 flex items-center justify-between border-b border-border-warm pb-4 dark:border-[#22304A]">
               <BrandLogo size="sm" onLinkClick={() => setOpenForPath(null)} />
               <ThemeToggle showLabel />
             </div>
@@ -211,8 +211,8 @@ export function Navbar() {
                     className={cn(
                       "flex min-h-12 items-center rounded-xl px-4 py-3 text-lg font-medium transition-colors",
                       active
-                        ? "bg-surface-muted text-navy"
-                        : "text-slate-text hover:bg-surface-muted/70 hover:text-navy"
+                        ? "bg-surface-muted text-navy dark:bg-[#1A2438]"
+                        : "text-slate-text hover:bg-surface-muted/70 hover:text-navy dark:hover:bg-[#1A2438]/70"
                     )}
                   >
                     {item.label}

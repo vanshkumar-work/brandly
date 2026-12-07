@@ -37,12 +37,6 @@
   --brand-border: #e5dfd5;
   --brand-border-strong: #d4cdc0;
 
-  /* Placeholder illustration tones */
-  --brand-media-bg: #efeae1;
-  --brand-media-shape-1: #e4ddd2;
-  --brand-media-shape-2: #d6cebf;
-  --brand-media-stroke: #c8bfae;
-
   /* Functional & calm WhatsApp green (no neon glow) */
   --brand-whatsapp: #25d366;
   --brand-whatsapp-hover: #1fb858;
@@ -57,50 +51,47 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   /* Deep navy-charcoal backgrounds & surfaces */
   --brand-bg: #0b1220;
   --brand-surface: #131c2e;
-  --brand-surface-muted: #1b273e;
-  --brand-surface-warm: #0f1728;
+  --brand-surface-hover: #1a2438;
+  --brand-surface-muted: #1a2438;
+  --brand-surface-warm: #0f172a;
 
   /* Dark structural bands */
   --brand-panel-dark: #070c16;
   --brand-panel-dark-border: #22304a;
 
-  /* Soft off-white headings/text & slate secondary text */
+  /* Soft off-white headings/text & WCAG AA slate secondary text */
   --brand-heading: #f1eee9;
   --brand-ink: #f1eee9;
-  --brand-slate: #9aa7bd;
-  --brand-slate-muted: #7f8fa8;
+  --brand-slate: #a8b3c7;
+  --brand-slate-muted: #8794ab;
 
   --brand-btn-primary: #f1eee9;
   --brand-btn-primary-hover: #e2ddd4;
-  --brand-btn-primary-text: #0b1220;
+  --brand-btn-primary-text: #0f1b33;
 
-  /* Slightly lightened terracotta for contrast on #0B1220 / #131C2E */
-  --brand-accent: #da7b5d;
-  --brand-accent-hover: #e58a6d;
-  --brand-accent-soft: rgba(218, 123, 93, 0.16);
+  /* Lightened terracotta for readable contrast on dark surfaces */
+  --brand-accent: #e08a6b;
+  --brand-accent-hover: #eb9a7d;
+  --brand-accent-soft: rgba(224, 138, 107, 0.14);
 
-  /* Borders */
+  /* 1px hairline borders */
   --brand-border: #22304a;
   --brand-border-strong: #2f4264;
-
-  /* Placeholder illustration tones */
-  --brand-media-bg: #152033;
-  --brand-media-shape-1: #1e2b43;
-  --brand-media-shape-2: #283856;
-  --brand-media-stroke: #344769;
 
   /* Functional tokens tuned for dark backgrounds */
   --brand-success: #5ac99e;
   --brand-success-soft: rgba(90, 201, 158, 0.14);
-  --brand-error: #f28b82;
-  --brand-error-soft: rgba(242, 139, 130, 0.14);
+  --brand-error: #f08a8a;
+  --brand-error-soft: rgba(240, 138, 138, 0.14);
 
-  /* Shadows */
-  --shadow-soft: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
-  --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.45);
+  /* Soft dark shadows (no glow) */
+  --shadow-soft: 0 4px 20px -4px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
 }
 
 @theme inline {

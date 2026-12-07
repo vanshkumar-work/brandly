@@ -8,7 +8,7 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 export function MobileStickyBar() {
   return (
     <div
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border-warm bg-surface/95 px-4 py-2.5 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-border-warm bg-surface/95 px-4 py-2.5 backdrop-blur-md dark:border-[#22304A] dark:bg-[#131C2E]/95 md:hidden"
       role="region"
       aria-label="Quick actions"
     >

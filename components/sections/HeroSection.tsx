@@ -73,8 +73,8 @@ export function HeroSection() {
           {/* Right editorial showcase visual */}
           <FadeIn delay={0.12} className="mt-10 lg:col-span-6 lg:mt-0">
             <div className="relative mx-auto max-w-lg lg:max-w-none">
-              <div className="rounded-3xl border border-border-warm bg-surface p-3 shadow-[var(--shadow-card)] md:p-6">
-                <div className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl border border-border-warm bg-surface-muted dark:border-white/15">
+              <div className="rounded-3xl border border-border-warm bg-surface p-3 shadow-[var(--shadow-card)] dark:border-[#22304A] dark:bg-[#131C2E] md:p-6">
+                <div className="relative aspect-[5/4] w-full overflow-hidden rounded-2xl border border-border-warm bg-surface-muted dark:border-[#22304A]">
                   <Image
                     src={HERO_IMAGE.src}
                     alt={HERO_IMAGE.alt}
@@ -83,17 +83,17 @@ export function HeroSection() {
                     placeholder="blur"
                     blurDataURL={HERO_IMAGE.blurDataURL}
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-[50%_18%]"
+                    className="object-cover object-[50%_18%] dark:brightness-90"
                   />
                   <div
-                    className="pointer-events-none absolute inset-0 bg-transparent transition-colors dark:bg-black/15"
+                    className="pointer-events-none absolute inset-0 bg-transparent transition-colors dark:bg-black/10"
                     aria-hidden="true"
                   />
                 </div>
 
                 {/* Clean campaign pairing summary row below visual */}
                 <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-3">
-                  <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 md:p-4">
+                  <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 transition-colors dark:border-[#22304A] dark:bg-[#0F172A] dark:hover:border-[#2F4264] md:p-4">
                     <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-accent">
                       Sample Match • Paid
                     </p>
@@ -105,7 +105,7 @@ export function HeroSection() {
                     </p>
                   </div>
 
-                  <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 md:p-4">
+                  <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 transition-colors dark:border-[#22304A] dark:bg-[#0F172A] dark:hover:border-[#2F4264] md:p-4">
                     <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-navy">
                       Sample Match • Barter
                     </p>
@@ -118,7 +118,7 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-warm/80 bg-bg px-4 py-3 text-sm text-slate-text md:mt-3 md:py-2.5 md:text-xs">
+                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-warm/80 bg-bg px-4 py-3 text-sm text-slate-text dark:border-[#22304A] dark:bg-[#0B1220] md:mt-3 md:py-2.5 md:text-xs">
                   <span>Need a custom creator shortlist?</span>
                   <Link
                     href="/brands"

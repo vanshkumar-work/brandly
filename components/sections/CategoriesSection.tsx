@@ -47,11 +47,11 @@ export function CategoriesSection() {
               <FadeIn key={cat.id} delay={index * 0.03}>
                 <Link
                   href={`/join?niche=${encodeURIComponent(cat.name)}`}
-                  className="group flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[var(--shadow-card)]"
+                  className="group flex min-h-16 items-center justify-between gap-4 rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-navy/30 hover:shadow-[var(--shadow-card)] dark:border-[#22304A] dark:bg-[#131C2E] dark:hover:border-[#34496E] dark:hover:bg-[#1A2438]"
                 >
                   <div className="flex items-center gap-4">
                     <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-navy transition-colors group-hover:bg-accent-soft group-hover:text-accent"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-navy transition-colors group-hover:bg-accent-soft group-hover:text-accent dark:border dark:border-[#E08A6B]/20 dark:bg-accent-soft dark:text-accent"
                       aria-hidden="true"
                     >
                       <Icon className="h-5 w-5" />
@@ -64,7 +64,7 @@ export function CategoriesSection() {
                     </div>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy"
+                    className="h-4 w-4 shrink-0 text-slate-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-navy dark:text-[#A8B3C7] dark:group-hover:text-[#F1EEE9]"
                     aria-hidden="true"
                   />
                 </Link>

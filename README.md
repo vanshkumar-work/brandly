@@ -43,18 +43,20 @@ Edit **`app/globals.css`** and **`components/providers/ThemeProvider.tsx`**:
   - Dark mode: `#0B1220` deep navy-charcoal background, `#131C2E` surface cards, `#22304A` borders, `#F1EEE9` soft off-white primary text, `#9AA7BD` slate secondary text, and `#DA7B5D` muted terracotta accent.
 - **Typography:** Uses `Manrope` (weights 400, 500, 600, 700, 800) loaded via `next/font/google` in **`app/layout.tsx`** (`--font-manrope`), mapped to both `--font-sans` and `--font-heading` in **`app/globals.css`** for all headings, body copy, navigation, and UI elements.
 
-### 3. Site Copy, Stats & Team
+### 3. Site Copy, Stats & Values
 All content lives cleanly in **`/data`**:
 
 - `data/home.ts` — Hero copy, placeholder brand logos, services, How It Works (For Brands / For Creators), Why Choose Brandly, 9 creator niches, and FAQs.
 - `data/stats.ts` — Animated counter numbers (`Creators onboarded`, `Campaigns delivered`, `Brands served`, `Total reach`).
-- `data/about.ts` — Agency story, mission, vision, values, and placeholder team profiles.
+- `data/about.ts` — Agency story, mission, vision, and values.
 - `data/legal.ts` — Placeholder Privacy Policy and Terms of Service copy.
 
-### 4. Home Hero, About & Remaining Placeholder Photography
-- **Home Hero & About Brandly Images:** Stored at `/public/images/hero.jpg` and `/public/images/about.jpg`.
-- **Single-place Configuration:** Update paths, alt texts, dimensions, and `blurDataURL` values for `HERO_IMAGE` and `ABOUT_IMAGE` inside **`config/site.ts`**.
-- **Remaining Placeholder Visuals:** Look for `<PlaceholderMedia ... />` usages on **`app/about/page.tsx`** (studio photo & team portraits) and swap them with `next/image` once your remaining photography is ready.
+### 4. Home Hero & About Page Photography
+- **Image Locations:**
+  - Home Hero image: `/public/images/hero.jpg` (`HERO_IMAGE` in **`config/site.ts`**)
+  - Home About section image: `/public/images/about.jpg` (`ABOUT_IMAGE` in **`config/site.ts`**)
+  - About page image: `/public/images/about-page.jpg` (`ABOUT_PAGE_IMAGE` in **`config/site.ts`**)
+- **Single-place Configuration:** Update paths, alt texts, dimensions, and `blurDataURL` values for `HERO_IMAGE`, `ABOUT_IMAGE`, and `ABOUT_PAGE_IMAGE` inside **`config/site.ts`**.
 
 ### 5. Connecting a Database Later
 Form submissions are cleanly separated from the UI:

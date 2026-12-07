@@ -4,16 +4,28 @@ export interface ApiSuccessResponse {
   message: string;
 }
 
-export async function postFormPayload<TPayload>(
+export interface SubmissionSecurityMeta {
+  website?: string;
+  formStartedAt: number;
+  turnstileToken?: string;
+}
+
+export async function postFormPayload<TPayload extends Record<string, unknown>>(
   endpoint: string,
-  payload: TPayload
+  payload: TPayload,
+  meta: SubmissionSecurityMeta
 ): Promise<ApiSuccessResponse> {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({
+      ...payload,
+      website: meta.website ?? "",
+      formStartedAt: meta.formStartedAt,
+      ...(meta.turnstileToken ? { turnstileToken: meta.turnstileToken } : {}),
+    }),
   });
 
   const body = (await response.json().catch(() => null)) as

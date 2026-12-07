@@ -35,7 +35,12 @@ export function FaqSection() {
 
             return (
               <FadeIn key={item.id} delay={idx * 0.03}>
-                <div className="overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-[var(--shadow-soft)]">
+                <div
+                  className={cn(
+                    "overflow-hidden rounded-2xl border border-border-warm bg-surface shadow-[var(--shadow-soft)] transition-colors dark:border-[#22304A] dark:bg-[#131C2E]",
+                    isOpen && "dark:border-[#34496E] dark:bg-[#172236]"
+                  )}
+                >
                   <h3>
                     <button
                       id={buttonId}
@@ -43,15 +48,15 @@ export function FaqSection() {
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-surface-warm/60 md:min-h-0 md:px-6 cursor-pointer"
+                      className="flex min-h-[64px] w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors hover:bg-surface-warm/60 dark:hover:bg-[#1A2438] md:min-h-0 md:px-6 cursor-pointer"
                     >
                       <span className="font-heading text-lg font-bold leading-snug tracking-normal text-navy md:tracking-tight">
                         {item.question}
                       </span>
                       <ChevronDown
                         className={cn(
-                          "h-5 w-5 shrink-0 text-slate-muted transition-transform duration-200",
-                          isOpen && "rotate-180 text-navy"
+                          "h-5 w-5 shrink-0 text-slate-muted transition-transform duration-200 dark:text-[#A8B3C7]",
+                          isOpen && "rotate-180 text-navy dark:text-[#E08A6B]"
                         )}
                         aria-hidden="true"
                       />
@@ -78,7 +83,7 @@ export function FaqSection() {
                         transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
-                        <p className="border-t border-border-warm/80 px-5 pb-5 pt-4 text-base leading-relaxed text-slate-text md:px-6 md:text-sm">
+                        <p className="border-t border-border-warm/80 px-5 pb-5 pt-4 text-base leading-relaxed text-slate-text dark:border-[#22304A] md:px-6 md:text-sm">
                           {item.answer}
                         </p>
                       </motion.div>

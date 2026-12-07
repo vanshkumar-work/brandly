@@ -39,14 +39,14 @@ export function ThemeToggle({ showLabel = false, className }: ThemeToggleProps) 
       }
       title={mounted ? (isDark ? "Light mode" : "Dark mode") : "Toggle theme"}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-xl border border-border-warm bg-surface text-navy transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy cursor-pointer",
+        "inline-flex items-center justify-center gap-2 rounded-xl border border-border-warm bg-surface text-navy transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy dark:border-[#22304A] dark:bg-[#131C2E] dark:hover:bg-[#1A2438] dark:hover:border-[#34496E] cursor-pointer",
         showLabel ? "min-h-12 px-4 py-3 text-base font-medium md:min-h-0 md:px-3.5 md:py-2.5 md:text-sm" : "h-11 w-11 md:h-10 md:w-10",
         className
       )}
     >
       {mounted ? (
         isDark ? (
-          <Sun className="h-4 w-4 text-accent" aria-hidden="true" />
+          <Sun className="h-4 w-4 text-[#E08A6B]" aria-hidden="true" />
         ) : (
           <Moon className="h-4 w-4 text-navy" aria-hidden="true" />
         )

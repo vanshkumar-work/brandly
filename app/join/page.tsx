@@ -28,7 +28,7 @@ export default function JoinPage({
     <section className="bg-bg py-14 md:py-16 lg:py-20">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent dark:border-[#22304A] dark:bg-[#131C2E]">
             Creator Onboarding
           </p>
           <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight lg:text-[2.55rem]">
@@ -59,7 +59,7 @@ export default function JoinPage({
         <div className="mt-10">
           <Suspense
             fallback={
-              <div className="mx-auto h-96 max-w-3xl animate-pulse rounded-2xl border border-border-warm bg-surface p-8" />
+              <div className="mx-auto h-96 max-w-3xl animate-pulse rounded-2xl border border-border-warm bg-surface p-8 dark:border-[#22304A] dark:bg-[#131C2E]" />
             }
           >
             <CreatorFormLoader searchParams={searchParams} />

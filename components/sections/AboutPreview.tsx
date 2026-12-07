@@ -13,7 +13,7 @@ export function AboutPreview() {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <FadeIn className="lg:col-span-5">
-            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-warm bg-surface-muted shadow-[var(--shadow-card)] dark:border-white/15">
+            <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border-warm bg-surface-muted shadow-[var(--shadow-card)] dark:border-[#22304A]">
               <Image
                 src={ABOUT_IMAGE.src}
                 alt={ABOUT_IMAGE.alt}
@@ -21,10 +21,10 @@ export function AboutPreview() {
                 placeholder="blur"
                 blurDataURL={ABOUT_IMAGE.blurDataURL}
                 sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover object-center"
+                className="object-cover object-center dark:brightness-90"
               />
               <div
-                className="pointer-events-none absolute inset-0 bg-transparent transition-colors dark:bg-black/12"
+                className="pointer-events-none absolute inset-0 bg-transparent transition-colors dark:bg-black/10"
                 aria-hidden="true"
               />
             </div>

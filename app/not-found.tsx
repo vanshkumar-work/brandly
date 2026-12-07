@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <section className="bg-bg py-20 sm:py-28">
       <Container>
-        <div className="mx-auto max-w-xl rounded-3xl border border-border-warm bg-surface p-8 text-center shadow-[var(--shadow-card)] sm:p-12">
+        <div className="mx-auto max-w-xl rounded-3xl border border-border-warm bg-surface p-8 text-center shadow-[var(--shadow-card)] dark:border-[#22304A] dark:bg-[#131C2E] dark:shadow-none sm:p-12">
           <div className="flex justify-center">
             <BrandLogo size="lg" />
           </div>

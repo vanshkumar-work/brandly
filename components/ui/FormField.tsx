@@ -63,7 +63,7 @@ export function FormField({
 }
 
 const baseInputClasses =
-  "min-h-[52px] w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-base text-navy placeholder:text-slate-muted/70 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-surface-muted md:min-h-0 md:px-3.5 md:py-2.5 md:text-sm";
+  "min-h-[52px] w-full rounded-xl border border-border-strong bg-surface px-4 py-3 text-base text-navy placeholder:text-slate-muted/70 transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/10 disabled:cursor-not-allowed disabled:bg-surface-muted dark:border-[#22304A] dark:bg-[#0F172A] dark:text-[#F1EEE9] dark:placeholder:text-[#7C8AA3] dark:focus:border-[#E08A6B] dark:focus:ring-[#E08A6B]/25 md:min-h-0 md:px-3.5 md:py-2.5 md:text-sm";
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
@@ -76,7 +76,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       aria-invalid={hasError || undefined}
       className={cn(
         baseInputClasses,
-        hasError && "border-error focus:border-error focus:ring-error/15",
+        hasError &&
+          "border-error focus:border-error focus:ring-error/15 dark:border-[#F08A8A] dark:focus:border-[#F08A8A] dark:focus:ring-[#F08A8A]/25",
         className
       )}
       {...props}
@@ -97,7 +98,8 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
       className={cn(
         baseInputClasses,
         "cursor-pointer",
-        hasError && "border-error focus:border-error focus:ring-error/15",
+        hasError &&
+          "border-error focus:border-error focus:ring-error/15 dark:border-[#F08A8A] dark:focus:border-[#F08A8A] dark:focus:ring-[#F08A8A]/25",
         className
       )}
       {...props}
@@ -120,7 +122,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       className={cn(
         baseInputClasses,
         "min-h-[110px] resize-y",
-        hasError && "border-error focus:border-error focus:ring-error/15",
+        hasError &&
+          "border-error focus:border-error focus:ring-error/15 dark:border-[#F08A8A] dark:focus:border-[#F08A8A] dark:focus:ring-[#F08A8A]/25",
         className
       )}
       {...props}
@@ -169,8 +172,8 @@ export function MultiSelectChips({
             className={cn(
               "min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition-colors cursor-pointer md:min-h-0 md:px-3.5 md:py-1.5",
               selected
-                ? "border-btn-primary bg-btn-primary text-btn-primary-text"
-                : "border-border-strong bg-surface text-slate-text hover:border-navy/40 hover:bg-surface-warm"
+                ? "border-btn-primary bg-btn-primary text-btn-primary-text dark:border-[#E08A6B] dark:bg-[#E08A6B]/18 dark:text-[#F1EEE9]"
+                : "border-border-strong bg-surface text-slate-text hover:border-navy/40 hover:bg-surface-warm dark:border-[#22304A] dark:bg-[#0F172A] dark:text-[#A8B3C7] dark:hover:border-[#34496E] dark:hover:bg-[#1A2438]"
             )}
           >
             {option}

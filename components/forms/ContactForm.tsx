@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -13,6 +13,12 @@ import { FormField, Input, Textarea } from "@/components/ui/FormField";
 export function ContactForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [websiteTrap, setWebsiteTrap] = useState("");
+  const formStartedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   const {
     register,
@@ -34,7 +40,10 @@ export function ContactForm() {
   async function onSubmit(data: ContactFormValues) {
     setSubmitError(null);
     try {
-      const response = await submitContactForm(data);
+      const response = await submitContactForm(data, {
+        website: websiteTrap,
+        formStartedAt: formStartedAtRef.current,
+      });
       setSubmittedRef(response.referenceId);
     } catch (error) {
       setSubmitError(
@@ -48,7 +57,7 @@ export function ContactForm() {
   if (submittedRef) {
     return (
       <Card padding="lg" className="text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success dark:bg-[#4F9E72]/20 dark:text-[#74C69D]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
         <p className="mt-4 text-xs font-medium uppercase tracking-[0.08em] text-accent">
@@ -67,6 +76,8 @@ export function ContactForm() {
             size="md"
             onClick={() => {
               reset();
+              setWebsiteTrap("");
+              formStartedAtRef.current = Date.now();
               setSubmittedRef(null);
             }}
           >
@@ -89,7 +100,11 @@ export function ContactForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+      <form
+        onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+        noValidate
+        className="space-y-5"
+      >
         <div className="grid gap-5 sm:grid-cols-2">
           <FormField
             label="Your Name"
@@ -99,6 +114,7 @@ export function ContactForm() {
           >
             <Input
               id="contactName"
+              autoComplete="name"
               placeholder="Full name"
               hasError={Boolean(errors.name)}
               {...register("name")}
@@ -114,6 +130,7 @@ export function ContactForm() {
             <Input
               id="contactEmail"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               hasError={Boolean(errors.email)}
               {...register("email")}
@@ -131,6 +148,7 @@ export function ContactForm() {
             <Input
               id="contactPhone"
               type="tel"
+              autoComplete="tel"
               placeholder="+91 98765 43210"
               hasError={Boolean(errors.phone)}
               {...register("phone")}
@@ -169,7 +187,7 @@ export function ContactForm() {
         {submitError && (
           <div
             role="alert"
-            className="rounded-xl border border-error/30 bg-error-soft px-4 py-3 text-sm text-error"
+            className="rounded-xl border border-error/30 bg-error-soft px-4 py-3 text-sm text-error dark:border-[#F08A8A]/40 dark:bg-[#F08A8A]/14 dark:text-[#F08A8A]"
           >
             {submitError}
           </div>
@@ -194,6 +212,22 @@ export function ContactForm() {
             </>
           )}
         </Button>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0 !m-0"
+        >
+          <label htmlFor="contact-website">Website</label>
+          <input
+            id="contact-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={websiteTrap}
+            onChange={(e) => setWebsiteTrap(e.target.value)}
+          />
+        </div>
       </form>
     </Card>
   );

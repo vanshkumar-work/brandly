@@ -1,38 +1,56 @@
-import { NextResponse } from "next/server";
 import { brandEnquirySchema } from "@/lib/validations/brand";
 import {
+  apiServerErrorResponse,
+  apiSuccessResponse,
   generateReferenceId,
+  methodNotAllowed,
   parseAndValidateRequest,
 } from "@/lib/apiValidation";
 
 export async function POST(request: Request) {
-  const result = await parseAndValidateRequest(request, brandEnquirySchema);
-  if ("errorResponse" in result) {
-    return result.errorResponse;
+  try {
+    const result = await parseAndValidateRequest(
+      request,
+      brandEnquirySchema,
+      "brands"
+    );
+    if ("errorResponse" in result) {
+      return result.errorResponse;
+    }
+
+    const referenceId = generateReferenceId("BR");
+
+    // =========================================================================
+    // TODO: CONNECT DATABASE / CRM HERE (use parameterized queries / official SDKs)
+    // Examples:
+    //   - Supabase (server-only key): await supabase.from("brand_enquiries").insert({ ...result.data, reference_id: referenceId })
+    //   - Google Sheets: pass `result.sheetSafeData` (formula-injection escaped)
+    // Do NOT log PII (names, emails, phones, handles) in server logs.
+    // =========================================================================
+    void result.sheetSafeData;
+    console.info("[/api/brands] Validated submission received", { referenceId });
+
+    return apiSuccessResponse(referenceId, "Brand enquiry received.");
+  } catch {
+    return apiServerErrorResponse();
   }
+}
 
-  const payload = result.data;
-  const referenceId = generateReferenceId("BR");
-
-  // =========================================================================
-  // TODO: CONNECT DATABASE / CRM HERE (No database wired in this UI phase)
-  // Examples:
-  //   - Supabase: await supabase.from("brand_enquiries").insert({ ...payload, reference_id: referenceId })
-  //   - Firebase: await adminDb.collection("brand_enquiries").doc(referenceId).set(payload)
-  //   - Google Sheets / Slack / Email notification
-  // =========================================================================
-  console.info("[Stub /api/brands] Validated brand enquiry:", {
-    referenceId,
-    companyName: payload.companyName,
-    budgetRange: payload.budgetRange,
-  });
-
-  return NextResponse.json(
-    {
-      success: true,
-      referenceId,
-      message: "Brand enquiry received.",
-    },
-    { status: 201 }
-  );
+export async function GET() {
+  return methodNotAllowed();
+}
+export async function PUT() {
+  return methodNotAllowed();
+}
+export async function PATCH() {
+  return methodNotAllowed();
+}
+export async function DELETE() {
+  return methodNotAllowed();
+}
+export async function OPTIONS() {
+  return methodNotAllowed();
+}
+export async function HEAD() {
+  return methodNotAllowed();
 }

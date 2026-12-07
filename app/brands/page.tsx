@@ -26,7 +26,7 @@ export default function BrandsPage() {
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left editorial column */}
           <div className="space-y-6 lg:col-span-5">
-            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent dark:border-[#22304A] dark:bg-[#131C2E]">
               For Brands &amp; Marketing Teams
             </p>
 
@@ -47,7 +47,7 @@ export default function BrandsPage() {
                   className="flex items-start gap-3 text-sm font-medium text-navy"
                 >
                   <span
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent"
+                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent dark:bg-[#E08A6B]/14 dark:text-[#E08A6B]"
                     aria-hidden="true"
                   >
                     <Check className="h-3.5 w-3.5" />
@@ -58,7 +58,7 @@ export default function BrandsPage() {
             </ul>
 
             <div className="grid gap-3 pt-2 sm:grid-cols-3 lg:grid-cols-1">
-              <div className="flex items-center gap-3 rounded-2xl border border-border-warm bg-surface p-4">
+              <div className="flex items-center gap-3 rounded-2xl border border-border-warm bg-surface p-4 dark:border-[#22304A] dark:bg-[#131C2E]">
                 <Clock className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-navy">48-Hour Shortlist</p>
@@ -68,7 +68,7 @@ export default function BrandsPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-border-warm bg-surface p-4">
+              <div className="flex items-center gap-3 rounded-2xl border border-border-warm bg-surface p-4 dark:border-[#22304A] dark:bg-[#131C2E]">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-navy">Zero Vanity Metrics</p>
@@ -78,7 +78,7 @@ export default function BrandsPage() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 rounded-2xl border border-border-warm bg-surface p-4">
+              <div className="flex items-center gap-3 rounded-2xl border border-border-warm bg-surface p-4 dark:border-[#22304A] dark:bg-[#131C2E]">
                 <Sparkles className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-semibold text-navy">Paid + Barter Ready</p>
@@ -89,7 +89,7 @@ export default function BrandsPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-border-warm bg-surface-warm p-5">
+            <div className="rounded-2xl border border-border-warm bg-surface-warm p-5 dark:border-[#22304A] dark:bg-[#0F172A]">
               <p className="text-sm font-semibold text-navy">
                 Prefer a quick chat before filling out the brief?
               </p>

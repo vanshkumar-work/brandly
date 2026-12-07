@@ -28,7 +28,7 @@ export function LegalPageLayout({
       <Container>
         <div className="mx-auto max-w-3xl">
           <div className="mb-8">
-            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent">
+            <p className="inline-flex items-center rounded-full border border-border-warm bg-surface px-4 py-1.5 text-xs font-medium uppercase tracking-[0.08em] text-accent dark:border-[#22304A] dark:bg-[#131C2E]">
               {eyebrow}
             </p>
             <h1 className="mt-4 font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.16] md:tracking-tight">
@@ -45,7 +45,7 @@ export function LegalPageLayout({
             </p>
 
             {sections.map((section) => (
-              <div key={section.heading} className="space-y-2.5 border-t border-border-warm pt-6">
+              <div key={section.heading} className="space-y-2.5 border-t border-border-warm pt-6 dark:border-[#22304A]">
                 <h2 className="font-heading text-xl font-bold leading-snug tracking-normal text-navy md:tracking-tight">
                   {section.heading}
                 </h2>
@@ -60,7 +60,7 @@ export function LegalPageLayout({
               </div>
             ))}
 
-            <div className="border-t border-border-warm pt-6 text-sm text-slate-text">
+            <div className="border-t border-border-warm pt-6 text-sm text-slate-text dark:border-[#22304A]">
               Questions? Reach us at{" "}
               <a
                 href={`mailto:${siteConfig.email}`}

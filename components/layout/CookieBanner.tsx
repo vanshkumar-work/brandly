@@ -49,7 +49,7 @@ export function CookieBanner() {
   return (
     <aside
       aria-label="Cookie preference notice"
-      className="fixed bottom-[156px] left-5 right-5 z-40 max-w-md rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-card)] md:bottom-6 md:left-20 md:right-auto md:p-4"
+      className="fixed bottom-[156px] left-5 right-5 z-40 max-w-md rounded-2xl border border-border-warm bg-surface p-5 shadow-[var(--shadow-card)] dark:border-[#22304A] dark:bg-[#131C2E] md:bottom-6 md:left-20 md:right-auto md:p-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="space-y-1.5 text-sm leading-relaxed text-slate-text md:text-xs">
@@ -86,7 +86,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={() => dismiss("essential")}
-          className="min-h-11 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-slate-text transition-colors hover:bg-surface-warm md:min-h-0 md:px-3.5 md:py-1.5 md:text-xs cursor-pointer"
+          className="min-h-11 rounded-xl border border-border-strong bg-surface px-4 py-2 text-sm font-medium text-slate-text transition-colors hover:bg-surface-warm dark:border-[#22304A] dark:bg-transparent dark:text-[#F1EEE9] dark:hover:border-[#3B5178] dark:hover:bg-[#1A2438]/60 md:min-h-0 md:px-3.5 md:py-1.5 md:text-xs cursor-pointer"
         >
           Essential only
         </button>

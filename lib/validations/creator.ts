@@ -1,4 +1,9 @@
 import { z } from "zod";
+import {
+  optionalOption,
+  requiredOption,
+  requiredOptionArray,
+} from "@/lib/validations/helpers";
 
 export const GENDER_OPTIONS = [
   "Prefer not to say",
@@ -77,12 +82,15 @@ export const EXPECTED_RATE_OPTIONS = [
 const optionalUrlSchema = z
   .string()
   .trim()
+  .max(300, "URL must be under 300 characters.")
   .refine(
     (val) => {
       if (!val) return true;
       try {
         const parsed = new URL(val.startsWith("http") ? val : `https://${val}`);
-        return Boolean(parsed.hostname.includes("."));
+        const isHttp =
+          parsed.protocol === "https:" || parsed.protocol === "http:";
+        return isHttp && Boolean(parsed.hostname.includes("."));
       } catch {
         return false;
       }
@@ -90,16 +98,19 @@ const optionalUrlSchema = z
     { message: "Please enter a valid URL (e.g. https://youtube.com/@handle)." }
   );
 
-export const creatorSchema = z.object({
+export const creatorSchema = z.strictObject({
   // Step 1: Basic info
   fullName: z
     .string()
     .trim()
-    .min(2, "Please enter your full name (at least 2 characters)."),
+    .min(2, "Please enter your full name (at least 2 characters).")
+    .max(100, "Full name must be under 100 characters."),
   email: z
     .string()
     .trim()
-    .email("Please enter a valid email address."),
+    .toLowerCase()
+    .email("Please enter a valid email address.")
+    .max(254, "Email address is too long."),
   phone: z
     .string()
     .trim()
@@ -110,35 +121,49 @@ export const creatorSchema = z.object({
   city: z
     .string()
     .trim()
-    .min(2, "Please enter your city."),
-  gender: z.string().optional(),
-  ageRange: z
-    .string()
-    .min(1, "Please select your age range."),
+    .min(2, "Please enter your city.")
+    .max(80, "City name must be under 80 characters."),
+  gender: optionalOption(GENDER_OPTIONS),
+  ageRange: requiredOption(
+    AGE_RANGE_OPTIONS,
+    "Please select your age range."
+  ),
 
   // Step 2: Social presence
   instagramHandle: z
     .string()
     .trim()
-    .min(2, "Please enter your Instagram handle (e.g. @yourhandle)."),
+    .min(2, "Please enter your Instagram handle (e.g. @yourhandle).")
+    .max(100, "Instagram handle must be under 100 characters.")
+    .regex(
+      /^(@?[a-zA-Z0-9._]{1,60}|https?:\/\/(www\.)?instagram\.com\/[a-zA-Z0-9._/?=&%-]+)$/i,
+      "Please enter a valid Instagram handle or profile URL."
+    ),
   youtubeLink: optionalUrlSchema.optional().or(z.literal("")),
-  otherPlatformLinks: z.string().trim().max(300).optional(),
-  followerRange: z
+  otherPlatformLinks: z
     .string()
-    .min(1, "Please select your follower count range."),
-  averageEngagement: z.string().optional(),
-  languages: z
-    .array(z.string())
-    .min(1, "Please select at least one content language."),
+    .trim()
+    .max(300, "Links must be under 300 characters.")
+    .optional(),
+  followerRange: requiredOption(
+    FOLLOWER_RANGE_OPTIONS,
+    "Please select your follower count range."
+  ),
+  averageEngagement: optionalOption(ENGAGEMENT_OPTIONS),
+  languages: requiredOptionArray(
+    LANGUAGE_OPTIONS,
+    "Please select at least one content language."
+  ),
 
   // Step 3: Collaboration preferences
-  niches: z
-    .array(z.string())
-    .min(1, "Please select at least one content niche."),
-  collaborationType: z.enum(["Paid", "Barter", "Both"], {
+  niches: requiredOptionArray(
+    NICHE_OPTIONS,
+    "Please select at least one content niche."
+  ),
+  collaborationType: z.enum(COLLABORATION_TYPE_OPTIONS, {
     message: "Please select your preferred collaboration type.",
   }),
-  expectedRateRange: z.string().optional(),
+  expectedRateRange: optionalOption(EXPECTED_RATE_OPTIONS),
   previousCollaborations: z
     .string()
     .trim()

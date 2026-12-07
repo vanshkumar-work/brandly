@@ -37,7 +37,7 @@ export function HowItWorksSection() {
             <div
               role="tablist"
               aria-label="Workflow perspective"
-              className="grid w-full grid-cols-2 rounded-2xl border border-border-warm bg-surface p-1.5 shadow-2xs md:inline-flex md:w-auto"
+              className="grid w-full grid-cols-2 rounded-2xl border border-border-warm bg-surface p-1.5 shadow-2xs dark:border-[#22304A] dark:bg-[#131C2E] md:inline-flex md:w-auto"
             >
               <button
                 type="button"
@@ -96,7 +96,7 @@ export function HowItWorksSection() {
               {steps.map((item, idx) => (
                 <div
                   key={item.step}
-                  className="relative rounded-2xl border border-border-warm bg-surface p-6 shadow-[var(--shadow-soft)]"
+                  className="relative rounded-2xl border border-border-warm bg-surface p-6 shadow-[var(--shadow-soft)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong dark:border-[#22304A] dark:bg-[#131C2E] dark:hover:border-[#34496E] dark:hover:bg-[#1A2438]"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-heading text-2xl font-bold tabular-nums tracking-normal text-accent md:tracking-tight">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
@@ -26,6 +26,12 @@ import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 export function BrandEnquiryForm() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [websiteTrap, setWebsiteTrap] = useState("");
+  const formStartedAtRef = useRef<number>(0);
+
+  useEffect(() => {
+    formStartedAtRef.current = Date.now();
+  }, []);
 
   const {
     register,
@@ -50,7 +56,10 @@ export function BrandEnquiryForm() {
   async function onSubmit(data: BrandEnquiryValues) {
     setSubmitError(null);
     try {
-      const response = await submitBrandEnquiry(data);
+      const response = await submitBrandEnquiry(data, {
+        website: websiteTrap,
+        formStartedAt: formStartedAtRef.current,
+      });
       setSubmittedRef(response.referenceId);
     } catch (error) {
       setSubmitError(
@@ -64,7 +73,7 @@ export function BrandEnquiryForm() {
   if (submittedRef) {
     return (
       <Card padding="lg" className="text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-success-soft text-success dark:bg-[#4F9E72]/20 dark:text-[#74C69D]">
           <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
         </div>
         <p className="mt-4 text-xs font-medium uppercase tracking-[0.08em] text-accent">
@@ -94,6 +103,8 @@ export function BrandEnquiryForm() {
             size="md"
             onClick={() => {
               reset();
+              setWebsiteTrap("");
+              formStartedAtRef.current = Date.now();
               setSubmittedRef(null);
             }}
           >
@@ -116,7 +127,11 @@ export function BrandEnquiryForm() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+      <form
+        onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+        noValidate
+        className="space-y-5"
+      >
         <div className="grid gap-5 sm:grid-cols-2">
           <FormField
             label="Company / Brand Name"
@@ -126,6 +141,7 @@ export function BrandEnquiryForm() {
           >
             <Input
               id="companyName"
+              autoComplete="organization"
               placeholder="e.g. Kora Botanics"
               hasError={Boolean(errors.companyName)}
               {...register("companyName")}
@@ -140,6 +156,7 @@ export function BrandEnquiryForm() {
           >
             <Input
               id="contactPerson"
+              autoComplete="name"
               placeholder="Your full name"
               hasError={Boolean(errors.contactPerson)}
               {...register("contactPerson")}
@@ -155,6 +172,7 @@ export function BrandEnquiryForm() {
             <Input
               id="brandEmail"
               type="email"
+              autoComplete="email"
               placeholder="name@company.com"
               hasError={Boolean(errors.email)}
               {...register("email")}
@@ -170,6 +188,7 @@ export function BrandEnquiryForm() {
             <Input
               id="brandPhone"
               type="tel"
+              autoComplete="tel"
               placeholder="+91 98765 43210"
               hasError={Boolean(errors.phone)}
               {...register("phone")}
@@ -235,7 +254,7 @@ export function BrandEnquiryForm() {
         {submitError && (
           <div
             role="alert"
-            className="rounded-xl border border-error/30 bg-error-soft px-4 py-3 text-sm text-error"
+            className="rounded-xl border border-error/30 bg-error-soft px-4 py-3 text-sm text-error dark:border-[#F08A8A]/40 dark:bg-[#F08A8A]/14 dark:text-[#F08A8A]"
           >
             {submitError}
           </div>
@@ -260,6 +279,22 @@ export function BrandEnquiryForm() {
             </>
           )}
         </Button>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0 !m-0"
+        >
+          <label htmlFor="brand-website">Company Website</label>
+          <input
+            id="brand-website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={websiteTrap}
+            onChange={(e) => setWebsiteTrap(e.target.value)}
+          />
+        </div>
       </form>
     </Card>
   );

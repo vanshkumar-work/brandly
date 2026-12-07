@@ -53,12 +53,12 @@ export function ServicesSection() {
                   <div>
                     <div className="flex items-center justify-between gap-3">
                       <span
-                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent dark:border dark:border-[#E08A6B]/20"
                         aria-hidden="true"
                       >
                         <Icon className="h-5 w-5" />
                       </span>
-                      <span className="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-slate-text">
+                      <span className="rounded-full bg-surface-muted px-3 py-1 text-xs font-medium text-slate-text dark:border dark:border-[#22304A] dark:bg-[#0F172A] dark:text-[#A8B3C7]">
                         {service.tag}
                       </span>
                     </div>

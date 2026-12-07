@@ -1,6 +1,6 @@
 /**
  * Content for the /about page.
- * Replace placeholder team members and company milestones with your actual agency details.
+ * Replace company copy and milestones with your actual agency details.
  */
 
 export const aboutPageData = {
@@ -41,36 +41,6 @@ export const aboutPageData = {
       title: "Accountable Execution",
       description:
         "Dedicated WhatsApp and email coordination keeps product shipping, approvals, and reporting running on time.",
-    },
-  ],
-  team: [
-    {
-      id: "team-1",
-      name: "Aarav Kulkarni",
-      role: "Founder & Partnerships Lead",
-      bio: "Leads brand strategy and agency growth. Replace with your founder bio and portrait.",
-      placeholderTag: "Portrait Placeholder 01",
-    },
-    {
-      id: "team-2",
-      name: "Niharika Sen",
-      role: "Head of Creator Relations",
-      bio: "Oversees creator vetting, community mentorship, and fair rate benchmarking.",
-      placeholderTag: "Portrait Placeholder 02",
-    },
-    {
-      id: "team-3",
-      name: "Kabir Verma",
-      role: "Campaign Operations Lead",
-      bio: "Manages paid & barter logistics, creative reviews, and delivery schedules.",
-      placeholderTag: "Portrait Placeholder 03",
-    },
-    {
-      id: "team-4",
-      name: "Tara Nair",
-      role: "Performance & Reporting Analyst",
-      bio: "Turns campaign reach, saves, and conversion metrics into clear brand insights.",
-      placeholderTag: "Portrait Placeholder 04",
     },
   ],
 };

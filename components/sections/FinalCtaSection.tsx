@@ -11,9 +11,9 @@ export function FinalCtaSection() {
     <section className="bg-bg py-16 md:py-24">
       <Container>
         <FadeIn>
-          <div className="rounded-3xl border border-border-warm bg-surface p-6 shadow-[var(--shadow-card)] md:p-12 lg:p-14">
+          <div className="rounded-3xl border border-border-warm bg-surface p-6 shadow-[var(--shadow-card)] dark:border-[#22304A] dark:bg-[#131C2E] md:p-12 lg:p-14">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="mb-5 inline-flex items-center rounded-full border border-border-strong/75 bg-surface-warm px-5 py-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-accent shadow-[0_1px_4px_rgba(15,27,51,0.04)] sm:mb-6 sm:px-6 sm:py-2.5 sm:text-sm">
+              <p className="mb-5 inline-flex items-center rounded-full border border-border-strong/75 bg-surface-warm px-5 py-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-accent shadow-[0_1px_4px_rgba(15,27,51,0.04)] dark:border-[#22304A] dark:bg-[#0F172A] dark:shadow-none sm:mb-6 sm:px-6 sm:py-2.5 sm:text-sm">
                 Let&apos;s Collaborate
               </p>
               <h2 className="font-heading text-3xl font-bold leading-[1.24] tracking-normal text-navy md:text-4xl md:leading-[1.18] md:tracking-tight lg:text-[2.5rem] lg:leading-[1.16]">

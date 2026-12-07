@@ -23,7 +23,7 @@ const featureIconMap: Record<FeatureItem["iconName"], typeof ShieldCheck> = {
 
 export function WhyChooseSection() {
   return (
-    <section className="border-b border-border-warm bg-surface py-16 md:py-24">
+    <section className="border-b border-border-warm bg-surface py-16 dark:border-[#22304A] dark:bg-[#0F172A] md:py-24">
       <Container>
         <FadeIn>
           <SectionHeading
@@ -40,10 +40,10 @@ export function WhyChooseSection() {
               <FadeIn key={feature.id} delay={index * 0.04}>
                 <Card
                   interactive
-                  className="h-full bg-surface-warm/50"
+                  className="h-full bg-surface-warm/50 dark:bg-[#131C2E]"
                 >
                   <span
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-warm bg-surface text-navy"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border-warm bg-surface text-navy dark:border-[#E08A6B]/20 dark:bg-accent-soft"
                     aria-hidden="true"
                   >
                     <Icon className="h-5 w-5 text-accent" />
