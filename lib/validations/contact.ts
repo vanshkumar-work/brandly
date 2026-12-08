@@ -20,7 +20,7 @@ export const contactSchema = z.strictObject({
       (val) => !val || /^[+]?[\d\s()-]{8,18}$/.test(val),
       "Please enter a valid phone number or leave blank."
     )
-    .optional(),
+    .nullish(),
   subject: z
     .string()
     .trim()

@@ -3,13 +3,12 @@ import { NextResponse } from "next/server";
 import type { ZodType } from "zod";
 import { verifyCaptchaToken } from "@/lib/captcha";
 import { enforceRateLimit, extractClientIp } from "@/lib/rateLimit";
-import { sanitizeRecordForSheet } from "@/lib/sanitize";
 
 export const MAX_REQUEST_BODY_BYTES = 16 * 1024; // 16 KB
 export const MIN_FORM_SUBMIT_MS = 1500; // 1.5 seconds
 const MAX_FORM_AGE_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-function jsonResponse(
+export function apiJsonResponse(
   body: Record<string, unknown>,
   status: number,
   extraHeaders?: Record<string, string>
@@ -19,6 +18,7 @@ function jsonResponse(
     headers: {
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
       Vary: "Origin",
       ...extraHeaders,
     },
@@ -29,11 +29,15 @@ export function apiSuccessResponse(
   referenceId: string,
   message: string
 ): NextResponse {
-  return jsonResponse({ success: true, referenceId, message }, 201);
+  return apiJsonResponse({ success: true, referenceId, message }, 201);
+}
+
+export function apiConflictResponse(message: string): NextResponse {
+  return apiJsonResponse({ success: false, error: message }, 409);
 }
 
 export function apiServerErrorResponse(): NextResponse {
-  return jsonResponse(
+  return apiJsonResponse(
     {
       success: false,
       error: "Unable to process your request right now. Please try again later.",
@@ -42,11 +46,11 @@ export function apiServerErrorResponse(): NextResponse {
   );
 }
 
-export function methodNotAllowed(): NextResponse {
-  return jsonResponse(
+export function methodNotAllowed(allow: string = "POST"): NextResponse {
+  return apiJsonResponse(
     { success: false, error: "Method not allowed." },
     405,
-    { Allow: "POST" }
+    { Allow: allow }
   );
 }
 
@@ -84,44 +88,44 @@ function getAllowedHostSet(request: Request): Set<string> {
   return hosts;
 }
 
-function verifySameOrigin(request: Request): NextResponse | null {
+export function verifySameOrigin(request: Request): NextResponse | null {
   const secFetchSite = request.headers.get("sec-fetch-site");
   if (secFetchSite === "cross-site") {
-    return jsonResponse({ success: false, error: "Forbidden origin." }, 403);
+    return apiJsonResponse({ success: false, error: "Forbidden origin." }, 403);
   }
 
   const originHeader = request.headers.get("origin");
   if (!originHeader) {
-    return jsonResponse({ success: false, error: "Forbidden origin." }, 403);
+    return apiJsonResponse({ success: false, error: "Forbidden origin." }, 403);
   }
 
   let parsedOrigin: URL;
   try {
     parsedOrigin = new URL(originHeader);
   } catch {
-    return jsonResponse({ success: false, error: "Forbidden origin." }, 403);
+    return apiJsonResponse({ success: false, error: "Forbidden origin." }, 403);
   }
 
   const protocolValid =
     parsedOrigin.protocol === "https:" ||
     (parsedOrigin.protocol === "http:" && isLoopbackHost(parsedOrigin.host));
   if (!protocolValid) {
-    return jsonResponse({ success: false, error: "Forbidden origin." }, 403);
+    return apiJsonResponse({ success: false, error: "Forbidden origin." }, 403);
   }
 
   const allowedHosts = getAllowedHostSet(request);
   if (!allowedHosts.has(parsedOrigin.host.toLowerCase())) {
-    return jsonResponse({ success: false, error: "Forbidden origin." }, 403);
+    return apiJsonResponse({ success: false, error: "Forbidden origin." }, 403);
   }
 
   return null;
 }
 
-function verifyJsonContentType(request: Request): NextResponse | null {
+export function verifyJsonContentType(request: Request): NextResponse | null {
   const raw = request.headers.get("content-type") ?? "";
   const mediaType = raw.split(";")[0]?.trim().toLowerCase();
   if (mediaType !== "application/json") {
-    return jsonResponse(
+    return apiJsonResponse(
       { success: false, error: "Unsupported content type." },
       415
     );
@@ -129,16 +133,16 @@ function verifyJsonContentType(request: Request): NextResponse | null {
   return null;
 }
 
-async function readBoundedJson(
+export async function readBoundedJson(
   request: Request,
-  maxBytes: number
+  maxBytes: number = MAX_REQUEST_BODY_BYTES
 ): Promise<{ body: Record<string, unknown> } | { errorResponse: NextResponse }> {
   const contentLengthHeader = request.headers.get("content-length");
   if (contentLengthHeader) {
     const declaredLength = Number(contentLengthHeader);
     if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
       return {
-        errorResponse: jsonResponse(
+        errorResponse: apiJsonResponse(
           { success: false, error: "Request payload too large." },
           413
         ),
@@ -148,7 +152,7 @@ async function readBoundedJson(
 
   if (!request.body) {
     return {
-      errorResponse: jsonResponse(
+      errorResponse: apiJsonResponse(
         { success: false, error: "Invalid request payload." },
         400
       ),
@@ -169,7 +173,7 @@ async function readBoundedJson(
       if (totalBytes > maxBytes) {
         await reader.cancel().catch(() => undefined);
         return {
-          errorResponse: jsonResponse(
+          errorResponse: apiJsonResponse(
             { success: false, error: "Request payload too large." },
             413
           ),
@@ -179,7 +183,7 @@ async function readBoundedJson(
     }
   } catch {
     return {
-      errorResponse: jsonResponse(
+      errorResponse: apiJsonResponse(
         { success: false, error: "Invalid request payload." },
         400
       ),
@@ -198,7 +202,7 @@ async function readBoundedJson(
     parsedJson = JSON.parse(new TextDecoder().decode(combined));
   } catch {
     return {
-      errorResponse: jsonResponse(
+      errorResponse: apiJsonResponse(
         { success: false, error: "Invalid JSON payload." },
         400
       ),
@@ -211,7 +215,7 @@ async function readBoundedJson(
     Array.isArray(parsedJson)
   ) {
     return {
-      errorResponse: jsonResponse(
+      errorResponse: apiJsonResponse(
         { success: false, error: "Invalid JSON payload." },
         400
       ),
@@ -221,29 +225,33 @@ async function readBoundedJson(
   return { body: parsedJson as Record<string, unknown> };
 }
 
+/**
+ * Runs public form API security & validation checks in strict order:
+ * 1. Content-Type (`415`) -> 2. Origin (`403`) -> 3. Body size (`413`) ->
+ * 4. Rate limit (`429`) -> 5. Honeypot (silent `200`, no DB save) & min-submit-time ->
+ * 6. Optional CAPTCHA -> 7. Strict Zod schema (`400`).
+ * (HTTP Method `405` is enforced by route exports.)
+ */
 export async function parseAndValidateRequest<
   T extends Record<string, unknown>,
 >(
   request: Request,
   schema: ZodType<T>,
   routeKey: string
-): Promise<
-  | { data: T; sheetSafeData: Record<string, string | boolean> }
-  | { errorResponse: NextResponse }
-> {
-  // 1. CSRF / Origin check
-  const originError = verifySameOrigin(request);
-  if (originError) {
-    return { errorResponse: originError };
-  }
-
-  // 2. Content-Type check
+): Promise<{ data: T } | { earlyResponse: NextResponse }> {
+  // 1. Content-Type check
   const contentTypeError = verifyJsonContentType(request);
   if (contentTypeError) {
-    return { errorResponse: contentTypeError };
+    return { earlyResponse: contentTypeError };
   }
 
-  // 3. Reject obvious oversized Content-Length before consuming rate budget
+  // 2. Origin / CSRF check
+  const originError = verifySameOrigin(request);
+  if (originError) {
+    return { earlyResponse: originError };
+  }
+
+  // 3. Body size pre-check
   const contentLengthHeader = request.headers.get("content-length");
   if (contentLengthHeader) {
     const declaredLength = Number(contentLengthHeader);
@@ -252,7 +260,7 @@ export async function parseAndValidateRequest<
       declaredLength > MAX_REQUEST_BODY_BYTES
     ) {
       return {
-        errorResponse: jsonResponse(
+        earlyResponse: apiJsonResponse(
           { success: false, error: "Request payload too large." },
           413
         ),
@@ -264,7 +272,7 @@ export async function parseAndValidateRequest<
   const rateResult = await enforceRateLimit(request, routeKey);
   if (!rateResult.allowed) {
     return {
-      errorResponse: jsonResponse(
+      earlyResponse: apiJsonResponse(
         {
           success: false,
           error: "Too many submissions. Please wait a few minutes and try again.",
@@ -279,27 +287,33 @@ export async function parseAndValidateRequest<
     };
   }
 
-  // 5. Bounded JSON read & parse (prevents chunked/streamed oversized bodies)
+  // 5. Bounded JSON read & parse (also catches chunked payloads > 16 KB)
   const rawResult = await readBoundedJson(request, MAX_REQUEST_BODY_BYTES);
   if ("errorResponse" in rawResult) {
-    return rawResult;
+    return { earlyResponse: rawResult.errorResponse };
   }
 
-  // 6. Anti-spam honeypot, minimum fill-time check & optional Turnstile check
-  const {
-    website,
-    formStartedAt,
-    turnstileToken,
-    ...businessFields
-  } = rawResult.body;
+  // 6. Honeypot (silent success without saving), min-submit-time, & CAPTCHA
+  const { website, formStartedAt, turnstileToken, ...businessFields } =
+    rawResult.body;
 
-  if (
-    website !== undefined &&
-    (typeof website !== "string" || website.trim().length > 0)
-  ) {
+  if (typeof website === "string" && website.trim().length > 0) {
     return {
-      errorResponse: jsonResponse(
-        { success: false, error: "Unable to process submission." },
+      earlyResponse: apiJsonResponse(
+        {
+          success: true,
+          referenceId: generateReferenceId("OK"),
+          message: "Submission received.",
+        },
+        200
+      ),
+    };
+  }
+
+  if (website !== undefined && typeof website !== "string") {
+    return {
+      earlyResponse: apiJsonResponse(
+        { success: false, error: "Invalid submission format." },
         400
       ),
     };
@@ -312,7 +326,7 @@ export async function parseAndValidateRequest<
 
   if (elapsedMs < MIN_FORM_SUBMIT_MS || elapsedMs > MAX_FORM_AGE_MS) {
     return {
-      errorResponse: jsonResponse(
+      earlyResponse: apiJsonResponse(
         {
           success: false,
           error: "Please take a moment to review your details and try again.",
@@ -329,7 +343,7 @@ export async function parseAndValidateRequest<
   );
   if (!captchaResult.ok) {
     return {
-      errorResponse: jsonResponse(
+      earlyResponse: apiJsonResponse(
         {
           success: false,
           error: "Security verification failed. Please refresh and try again.",
@@ -339,12 +353,12 @@ export async function parseAndValidateRequest<
     };
   }
 
-  // 7. Strict Zod validation (rejects unknown keys cleanly)
+  // 7. Strict Zod validation
   const parsed = schema.safeParse(businessFields);
   if (!parsed.success) {
     const firstIssue = parsed.error.issues[0];
     return {
-      errorResponse: jsonResponse(
+      earlyResponse: apiJsonResponse(
         {
           success: false,
           error:
@@ -355,14 +369,21 @@ export async function parseAndValidateRequest<
     };
   }
 
-  return {
-    data: parsed.data,
-    sheetSafeData: sanitizeRecordForSheet(parsed.data),
-  };
+  return { data: parsed.data };
 }
 
 export function generateReferenceId(prefix: string): string {
   const randomPart = randomBytes(4).toString("hex").toUpperCase();
   const timePart = Date.now().toString(36).slice(-4).toUpperCase();
   return `${prefix}-${timePart}${randomPart}`;
+}
+
+export function formatDbReferenceId(
+  prefix: string,
+  uuid: string | undefined
+): string {
+  if (uuid && uuid.length >= 8) {
+    return `${prefix}-${uuid.replace(/-/g, "").slice(0, 8).toUpperCase()}`;
+  }
+  return generateReferenceId(prefix);
 }

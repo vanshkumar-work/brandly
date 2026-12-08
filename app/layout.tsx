@@ -2,12 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
 import { LOGO_PATH, siteConfig } from "@/config/site";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
-import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
-import { ScrollToTop } from "@/components/layout/ScrollToTop";
-import { CookieBanner } from "@/components/layout/CookieBanner";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -71,21 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-bg font-sans font-normal text-ink">
         <ThemeProvider>
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-btn-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-btn-primary-text"
-          >
-            Skip to main content
-          </a>
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <FloatingWhatsApp />
-          <ScrollToTop />
-          <MobileStickyBar />
-          <CookieBanner />
+          <SiteChrome>{children}</SiteChrome>
         </ThemeProvider>
       </body>
     </html>

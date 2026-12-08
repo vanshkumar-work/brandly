@@ -15,7 +15,7 @@ export function requiredOption(
 }
 
 /**
- * Validates that an optional string is empty/undefined or matches an allowed enum value.
+ * Validates that an optional string is empty/null/undefined or matches an allowed enum value.
  */
 export function optionalOption(
   options: readonly string[],
@@ -24,7 +24,7 @@ export function optionalOption(
   return z
     .string()
     .refine((val) => !val || options.includes(val), { message })
-    .optional();
+    .nullish();
 }
 
 /**

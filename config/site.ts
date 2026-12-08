@@ -48,6 +48,13 @@ export const WHATSAPP_COMMUNITY_LINK = assertHttpsUrl(
 export const WHATSAPP_DEFAULT_MESSAGE =
   "Hi Brandly, I'd like to know more about your services.";
 
+export interface SiteNavLink {
+  readonly label: string;
+  readonly href: string;
+  readonly prefetch?: boolean;
+  readonly rel?: string;
+}
+
 export const siteConfig = {
   name: "Brandly",
   tagline:
@@ -77,7 +84,8 @@ export const siteConfig = {
     { label: "For Creators", href: "/#for-creators" },
     { label: "Services", href: "/#services" },
     { label: "Contact", href: "/contact" },
-  ],
+    { label: "Admin", href: "/admin", prefetch: false, rel: "nofollow" },
+  ] as readonly SiteNavLink[],
 } as const;
 
 /**

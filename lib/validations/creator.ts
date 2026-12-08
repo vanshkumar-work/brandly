@@ -139,12 +139,12 @@ export const creatorSchema = z.strictObject({
       /^(@?[a-zA-Z0-9._]{1,60}|https?:\/\/(www\.)?instagram\.com\/[a-zA-Z0-9._/?=&%-]+)$/i,
       "Please enter a valid Instagram handle or profile URL."
     ),
-  youtubeLink: optionalUrlSchema.optional().or(z.literal("")),
+  youtubeLink: optionalUrlSchema.nullish().or(z.literal("")),
   otherPlatformLinks: z
     .string()
     .trim()
     .max(300, "Links must be under 300 characters.")
-    .optional(),
+    .nullish(),
   followerRange: requiredOption(
     FOLLOWER_RANGE_OPTIONS,
     "Please select your follower count range."
@@ -168,7 +168,7 @@ export const creatorSchema = z.strictObject({
     .string()
     .trim()
     .max(800, "Please keep previous collaborations under 800 characters.")
-    .optional(),
+    .nullish(),
 
   // Step 4: Review and consent
   consent: z.boolean().refine((val) => val === true, {

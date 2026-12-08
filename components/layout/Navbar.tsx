@@ -124,13 +124,15 @@ export function Navbar() {
             <BrandLogo size="md" priority />
           </div>
 
-          <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Primary navigation" className="hidden items-center lg:flex lg:gap-0.5 xl:gap-1">
             {siteConfig.navLinks.map((item) => {
               const active = isLinkActive(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={item.prefetch}
+                  rel={item.rel}
                   onClick={() => {
                     if (item.href === "/") {
                       setActiveHash("");
@@ -140,7 +142,7 @@ export function Navbar() {
                   }}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    "relative whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3",
                     active
                       ? "bg-surface-muted text-navy dark:bg-[#131C2E]"
                       : "text-slate-text hover:bg-surface-muted/60 hover:text-navy dark:hover:bg-[#1A2438]/70"
@@ -200,6 +202,8 @@ export function Navbar() {
                   <Link
                     key={item.href}
                     href={item.href}
+                    prefetch={item.prefetch}
+                    rel={item.rel}
                     onClick={() => {
                       setOpenForPath(null);
                       if (item.href === "/") {

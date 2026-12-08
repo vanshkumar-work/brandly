@@ -2,10 +2,16 @@ import { brandEnquirySchema } from "@/lib/validations/brand";
 import {
   apiServerErrorResponse,
   apiSuccessResponse,
-  generateReferenceId,
+  formatDbReferenceId,
   methodNotAllowed,
   parseAndValidateRequest,
 } from "@/lib/apiValidation";
+import { sendSubmissionNotification } from "@/lib/notifyEmail";
+import {
+  normalizeAndSanitizePhone,
+  sanitizeSpreadsheetCell,
+} from "@/lib/sanitize";
+import { getSupabaseServerClient } from "@/lib/supabaseServer";
 
 export async function POST(request: Request) {
   try {
@@ -14,24 +20,51 @@ export async function POST(request: Request) {
       brandEnquirySchema,
       "brands"
     );
-    if ("errorResponse" in result) {
-      return result.errorResponse;
+    if ("earlyResponse" in result) {
+      return result.earlyResponse;
     }
 
-    const referenceId = generateReferenceId("BR");
+    const payload = result.data;
+    const nowIso = new Date().toISOString();
+    const safeCompany = sanitizeSpreadsheetCell(payload.companyName);
+    const safeContact = sanitizeSpreadsheetCell(payload.contactPerson);
 
-    // =========================================================================
-    // TODO: CONNECT DATABASE / CRM HERE (use parameterized queries / official SDKs)
-    // Examples:
-    //   - Supabase (server-only key): await supabase.from("brand_enquiries").insert({ ...result.data, reference_id: referenceId })
-    //   - Google Sheets: pass `result.sheetSafeData` (formula-injection escaped)
-    // Do NOT log PII (names, emails, phones, handles) in server logs.
-    // =========================================================================
-    void result.sheetSafeData;
-    console.info("[/api/brands] Validated submission received", { referenceId });
+    const supabase = getSupabaseServerClient();
+    const { data, error } = await supabase
+      .from("brand_enquiries")
+      .insert({
+        company_name: safeCompany,
+        contact_person: safeContact,
+        email: sanitizeSpreadsheetCell(payload.email.toLowerCase()),
+        phone: normalizeAndSanitizePhone(payload.phone),
+        budget_range: payload.budgetRange,
+        preferred_platforms: payload.preferredPlatforms.map(sanitizeSpreadsheetCell),
+        message: sanitizeSpreadsheetCell(payload.message),
+      })
+      .select("id")
+      .single();
+
+    if (error) {
+      console.error("[/api/brands] Database write failed", {
+        code: error.code ?? "DB_ERROR",
+      });
+      return apiServerErrorResponse();
+    }
+
+    const referenceId = formatDbReferenceId("BR", data?.id);
+
+    await sendSubmissionNotification({
+      submissionType: "Brand Enquiry",
+      submitterName: `${safeContact} (${safeCompany})`,
+      submittedAt: nowIso,
+      referenceId,
+    });
 
     return apiSuccessResponse(referenceId, "Brand enquiry received.");
   } catch {
+    console.error("[/api/brands] Request handler failed", {
+      code: "UNEXPECTED_ERROR",
+    });
     return apiServerErrorResponse();
   }
 }

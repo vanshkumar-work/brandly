@@ -58,11 +58,27 @@ All content lives cleanly in **`/data`**:
   - About page image: `/public/images/about-page.jpg` (`ABOUT_PAGE_IMAGE` in **`config/site.ts`**)
 - **Single-place Configuration:** Update paths, alt texts, dimensions, and `blurDataURL` values for `HERO_IMAGE`, `ABOUT_IMAGE`, and `ABOUT_PAGE_IMAGE` inside **`config/site.ts`**.
 
-### 5. Connecting a Database Later
-Form submissions are cleanly separated from the UI:
+### 5. Backend setup (Supabase)
+Form submissions (`POST /api/creators`, `POST /api/brands`, `POST /api/contact`) persist directly to PostgreSQL via Supabase on the server (`lib/supabaseServer.ts`, guarded by `import "server-only"`):
 
-- `lib/submitCreator.ts` -> `POST /api/creators` (`app/api/creators/route.ts`)
-- `lib/submitBrand.ts` -> `POST /api/brands` (`app/api/brands/route.ts`)
-- `lib/submitContact.ts` -> `POST /api/contact` (`app/api/contact/route.ts`)
+1. **Create a Supabase project** and run the entire SQL script in **`supabase/schema.sql`** inside the Supabase **SQL Editor**. This creates the `creators`, `brand_enquiries`, and `contact_messages` tables, validation constraints, unique indexes on `creators.email` and normalized phone numbers, and enables Row Level Security (RLS) with zero public policies.
+2. **Configure environment variables** (copy `.env.example` to `.env.local` locally, and configure them in **Vercel Project Settings -> Environment Variables**):
+   - `SUPABASE_URL` — Project URL (`https://<ref>.supabase.co`)
+   - `SUPABASE_SERVICE_ROLE_KEY` — Server-only Service Role secret (never prefix with `NEXT_PUBLIC_`)
+   - Optional distributed rate limiting: `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` (falls back to an in-memory per-instance limiter with a console warning when omitted)
+   - Optional admin alert emails via Resend: `RESEND_API_KEY`, `NOTIFY_EMAIL_TO`, `NOTIFY_EMAIL_FROM` (skipped silently when omitted)
+3. **Verify API routes:** Run `BASE_URL=http://localhost:3000 bash scripts/test-api.sh` while the server is running to test persistence, duplicate detection (`409`), Origin rejection (`403`), honeypot silent success, and rate limiting (`429`).
 
-Each API route already validates payloads with shared Zod schemas (`lib/validations/*`) and contains a clearly marked `// TODO:` block where you can plug in Supabase, Firebase, Google Sheets, or email notifications.
+### 6. Admin dashboard
+A password-protected operations dashboard is available at `/admin` (hidden from search engines via `robots.txt` and `noindex` headers/meta, and excluded from `sitemap.xml` and public navigation):
+
+1. **Generate a bcrypt password hash** locally using a strong unique password (16+ characters recommended):
+   ```bash
+   node scripts/hash-password.mjs "YourStrongUniquePassword123!"
+   ```
+2. **Set server-only environment variables** in `.env.local` and Vercel Project Settings (never prefix with `NEXT_PUBLIC_`):
+   - `ADMIN_EMAIL` — Owner sign-in email
+   - `ADMIN_PASSWORD_HASH` — Output from `scripts/hash-password.mjs`
+   - `ADMIN_SESSION_SECRET` — Long random secret (`openssl rand -hex 32`) used to sign HS256 JWT session cookies
+3. **Sign in:** Visit `/admin/login` with your configured email and password. Sessions last **8 hours** (`brandly_admin_session` `httpOnly`, `Secure`, `SameSite=Strict` cookie) and are guarded by `proxy.ts` plus server-side session checks on every `/admin` page and `/api/admin/*` endpoint.
+4. **Rotate the session secret:** Replace `ADMIN_SESSION_SECRET` with a fresh random string in `.env.local` / Vercel and redeploy; all previously issued admin cookies are immediately invalidated.

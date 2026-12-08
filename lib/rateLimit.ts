@@ -1,9 +1,13 @@
+import "server-only";
+import { Ratelimit } from "@upstash/ratelimit";
+import { Redis } from "@upstash/redis";
+
 /**
- * Sliding/fixed-window per-IP rate limiter for API routes.
+ * Distributed per-IP rate limiter for API routes.
  *
- * Uses Upstash Redis REST API (`UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`)
- * when configured for cross-instance enforcement on Vercel Serverless Functions.
- * Falls back to an in-memory fixed-window Map per runtime instance when Redis is not set.
+ * Uses `@upstash/ratelimit` + `@upstash/redis` when `UPSTASH_REDIS_REST_URL` and
+ * `UPSTASH_REDIS_REST_TOKEN` are configured. Falls back to an in-memory per-instance
+ * limiter with a console warning when Upstash environment variables are missing.
  */
 
 export const RATE_LIMIT_MAX_REQUESTS = 5;
@@ -15,6 +19,11 @@ interface RateLimitBucket {
   resetAt: number;
 }
 
+export interface RateLimitOptions {
+  maxRequests?: number;
+  windowMinutes?: number;
+}
+
 export interface RateLimitResult {
   allowed: boolean;
   limit: number;
@@ -24,6 +33,53 @@ export interface RateLimitResult {
 }
 
 const memoryStore = new Map<string, RateLimitBucket>();
+const upstashLimiters = new Map<string, Ratelimit>();
+let cachedRedis: Redis | null | undefined;
+let warnedMemoryFallback = false;
+
+function getRedisClient(): Redis | null {
+  if (cachedRedis !== undefined) {
+    return cachedRedis;
+  }
+
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!url || !token) {
+    cachedRedis = null;
+    if (!warnedMemoryFallback) {
+      warnedMemoryFallback = true;
+      console.warn(
+        "[rateLimit] UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN not configured; falling back to in-memory per-instance rate limiter."
+      );
+    }
+    return null;
+  }
+
+  cachedRedis = new Redis({ url, token });
+  return cachedRedis;
+}
+
+function getUpstashRatelimiter(
+  maxRequests: number,
+  windowMinutes: number
+): Ratelimit | null {
+  const redis = getRedisClient();
+  if (!redis) return null;
+
+  const cacheKey = `${maxRequests}:${windowMinutes}m`;
+  let limiter = upstashLimiters.get(cacheKey);
+  if (!limiter) {
+    limiter = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(maxRequests, `${windowMinutes} m`),
+      prefix: "brandly:rl",
+      analytics: false,
+    });
+    upstashLimiters.set(cacheKey, limiter);
+  }
+  return limiter;
+}
 
 function pruneMemoryStore(now: number): void {
   if (memoryStore.size < MAX_MEMORY_ENTRIES) return;
@@ -32,7 +88,6 @@ function pruneMemoryStore(now: number): void {
       memoryStore.delete(key);
     }
   }
-  // Evict oldest keys if still above cap after removing expired entries
   if (memoryStore.size >= MAX_MEMORY_ENTRIES) {
     const excess = memoryStore.size - Math.floor(MAX_MEMORY_ENTRIES * 0.75);
     let removed = 0;
@@ -44,7 +99,11 @@ function pruneMemoryStore(now: number): void {
   }
 }
 
-function checkMemoryRateLimit(key: string): RateLimitResult {
+function checkMemoryRateLimit(
+  key: string,
+  maxRequests: number,
+  windowMs: number
+): RateLimitResult {
   const now = Date.now();
   pruneMemoryStore(now);
 
@@ -52,21 +111,21 @@ function checkMemoryRateLimit(key: string): RateLimitResult {
   if (!existing || existing.resetAt <= now) {
     memoryStore.set(key, {
       count: 1,
-      resetAt: now + RATE_LIMIT_WINDOW_MS,
+      resetAt: now + windowMs,
     });
     return {
       allowed: true,
-      limit: RATE_LIMIT_MAX_REQUESTS,
-      remaining: RATE_LIMIT_MAX_REQUESTS - 1,
-      retryAfterSeconds: Math.ceil(RATE_LIMIT_WINDOW_MS / 1000),
+      limit: maxRequests,
+      remaining: maxRequests - 1,
+      retryAfterSeconds: Math.ceil(windowMs / 1000),
       backend: "in-memory",
     };
   }
 
-  if (existing.count >= RATE_LIMIT_MAX_REQUESTS) {
+  if (existing.count >= maxRequests) {
     return {
       allowed: false,
-      limit: RATE_LIMIT_MAX_REQUESTS,
+      limit: maxRequests,
       remaining: 0,
       retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
       backend: "in-memory",
@@ -76,55 +135,11 @@ function checkMemoryRateLimit(key: string): RateLimitResult {
   existing.count += 1;
   return {
     allowed: true,
-    limit: RATE_LIMIT_MAX_REQUESTS,
-    remaining: Math.max(0, RATE_LIMIT_MAX_REQUESTS - existing.count),
+    limit: maxRequests,
+    remaining: Math.max(0, maxRequests - existing.count),
     retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
     backend: "in-memory",
   };
-}
-
-async function checkUpstashRateLimit(key: string): Promise<RateLimitResult | null> {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 2500);
-
-    const response = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify([
-        ["INCR", key],
-        ["PEXPIRE", key, RATE_LIMIT_WINDOW_MS, "NX"],
-        ["PTTL", key],
-      ]),
-      cache: "no-store",
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-
-    if (!response.ok) return null;
-    const data = (await response.json()) as Array<{ result?: unknown }>;
-    const count = Number(data?.[0]?.result ?? 0);
-    const ttlMs = Math.max(1000, Number(data?.[2]?.result ?? RATE_LIMIT_WINDOW_MS));
-
-    if (!Number.isFinite(count) || count <= 0) return null;
-
-    return {
-      allowed: count <= RATE_LIMIT_MAX_REQUESTS,
-      limit: RATE_LIMIT_MAX_REQUESTS,
-      remaining: Math.max(0, RATE_LIMIT_MAX_REQUESTS - count),
-      retryAfterSeconds: Math.ceil(ttlMs / 1000),
-      backend: "upstash-redis",
-    };
-  } catch {
-    return null;
-  }
 }
 
 export function extractClientIp(request: Request): string {
@@ -145,15 +160,37 @@ export function extractClientIp(request: Request): string {
 
 export async function enforceRateLimit(
   request: Request,
-  routeKey: string
+  routeKey: string,
+  options: RateLimitOptions = {}
 ): Promise<RateLimitResult> {
-  const ip = extractClientIp(request);
-  const bucketKey = `brandly:rl:${routeKey}:${ip}`;
+  const maxRequests = options.maxRequests ?? RATE_LIMIT_MAX_REQUESTS;
+  const windowMinutes = options.windowMinutes ?? 10;
+  const windowMs = windowMinutes * 60 * 1000;
 
-  const distributed = await checkUpstashRateLimit(bucketKey);
-  if (distributed) {
-    return distributed;
+  const ip = extractClientIp(request);
+  const bucketKey = `${routeKey}:${ip}`;
+
+  const upstashLimiter = getUpstashRatelimiter(maxRequests, windowMinutes);
+  if (upstashLimiter) {
+    try {
+      const result = await upstashLimiter.limit(bucketKey);
+      const retryAfterSeconds = Math.max(
+        1,
+        Math.ceil((result.reset - Date.now()) / 1000)
+      );
+      return {
+        allowed: result.success,
+        limit: result.limit,
+        remaining: result.remaining,
+        retryAfterSeconds,
+        backend: "upstash-redis",
+      };
+    } catch {
+      console.warn(
+        "[rateLimit] Upstash request failed; falling back to in-memory limiter."
+      );
+    }
   }
 
-  return checkMemoryRateLimit(bucketKey);
+  return checkMemoryRateLimit(bucketKey, maxRequests, windowMs);
 }
